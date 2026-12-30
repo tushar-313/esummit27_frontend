@@ -1467,6 +1467,16 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
+.featuredSpeakerDate {
+  margin: 0.45rem 0 0;
+  font-family: var(--font-anybody), sans-serif;
+  font-size: clamp(0.78rem, 0.92vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffb894;
+}
+
 .featuredSpeakerLink {
   margin-top: 0.65rem;
   font-size: 0.82rem;
@@ -1524,9 +1534,9 @@
 
 .featuredRowFour {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 232px));
+  grid-template-columns: repeat(5, minmax(0, 212px));
   justify-content: center;
-  gap: clamp(1.75rem, 2.8vw, 2.6rem);
+  gap: clamp(1rem, 1.6vw, 1.5rem);
   width: 100%;
   margin: 0 auto clamp(4rem, 7vw, 5.5rem);
 }
@@ -1587,7 +1597,7 @@
   }
 
   .featuredRowFour {
-    grid-template-columns: repeat(2, minmax(0, 240px));
+    grid-template-columns: repeat(3, minmax(0, 184px));
   }
 }
 

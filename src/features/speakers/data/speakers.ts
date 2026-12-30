@@ -160,6 +160,29 @@ export const currentSpeakers: Speaker[] = [
     tapeOffset: "62%",
     tapeTilt: 4,
   },
+  {
+    slug: "ca-bhagyashree-thakkar",
+    name: "CA Bhagyashree Thakkar",
+    role: "Chartered Accountant & Finance Creator",
+    company: "ICAI 40 under 40 CA, 2023",
+    edition: "E-Summit '27",
+    tag: "Keynote '27",
+    image: "/images/speakers/ca-bhagyashree-thakkar-cutout.png",
+    cutoutImage: "/images/speakers/ca-bhagyashree-thakkar-cutout.png",
+    portraitVariant: "female",
+    shortBio:
+      "Chartered Accountant and finance creator on Instagram (ICAI 40 under 40 CA, 2023).",
+    about: [
+      "CA Bhagyashree Thakkar is a Chartered Accountant and finance creator on Instagram, recognized among ICAI 40 under 40 CA, 2023.",
+    ],
+    highlights: [
+      "Chartered Accountant & Finance Creator",
+      "ICAI 40 under 40 CA, 2023",
+    ],
+    tilt: 0,
+    tapeOffset: "44%",
+    tapeTilt: -2,
+  },
 ];
 
 export const speakers: Speaker[] = [
