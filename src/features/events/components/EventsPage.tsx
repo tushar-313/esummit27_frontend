@@ -6,12 +6,13 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { getEventLayout } from "@/features/events/data/events-experience";
 import type { SummitEvent } from "@/features/events/types/event";
 import { eventPath } from "@/features/events/utils/event-path";
+import { CraneHoist } from "@/features/events/components/CraneHoist";
 import styles from "./EventsPage.module.css";
 
 const unit = (value: number) => `${value / 17.28}cqw`;
 const HOOK_CENTER_X = 0.10337;
 const HOOK_TIP_Y = 0.2742;
-const HOOK_HALF_SPAN = 0.071;
+const HOOK_HALF_SPAN = 0.076;
 const HOOK_ROOF_GAP = 6;
 const HOOK_LATCH_GAP = 1;
 const HOOK_START_OFFSET = -0.125;
@@ -381,6 +382,7 @@ export default function EventsPage({
         typeof window !== "undefined" && window.innerWidth > 900;
 
       if (btnEl && slotEl && sceneEl && isDesktopCraneVisible) {
+        if (craneDropRef.current) craneDropRef.current.dataset.grip = "open";
         const sceneRect = sceneEl.getBoundingClientRect();
         const slotRect = slotEl.getBoundingClientRect();
         const rotationDeg = rotationsRef.current[slug] ?? 0;
@@ -462,22 +464,30 @@ export default function EventsPage({
           aimAtRoof();
         }, straightenDelay);
 
-        const tLatch = setTimeout(() => {
+        const latchWhenReady = () => {
+          // Wait for the trolley and hoist to settle before closing the fingers.
+          if (crane.active) {
+            launchTimers.current.push(setTimeout(latchWhenReady, 50));
+            return;
+          }
+          if (craneDropRef.current) craneDropRef.current.dataset.grip = "closed";
           btnEl.dataset.latchPhase = "latched";
-        }, straightenDelay + 250);
 
-        const tLift = setTimeout(() => {
-          crane.targetY -= 18;
-          crane.active = true;
-          scheduleFrame();
-          btnEl.dataset.latchPhase = "lifting";
-        }, straightenDelay + 390);
+          const tLift = setTimeout(() => {
+            crane.targetY -= 18;
+            crane.active = true;
+            scheduleFrame();
+            btnEl.dataset.latchPhase = "lifting";
+          }, 380);
 
-        const tNav = setTimeout(() => {
-          router.push(eventPath(slug));
-        }, straightenDelay + 800);
+          const tNav = setTimeout(() => {
+            router.push(eventPath(slug));
+          }, 850);
+          launchTimers.current.push(tLift, tNav);
+        };
+        const tLatch = setTimeout(latchWhenReady, straightenDelay + 450);
 
-        launchTimers.current.push(tDrop, tLatch, tLift, tNav);
+        launchTimers.current.push(tDrop, tLatch);
       } else {
         router.push(eventPath(slug));
       }
@@ -562,14 +572,7 @@ export default function EventsPage({
               <div ref={cableLeftRef} className={styles.cableSpoolLeft} />
               <div ref={cableRightRef} className={styles.cableSpoolRight} />
               <div ref={craneDropRef} className={styles.craneDrop}>
-                <Image
-                  className={styles.hook}
-                  src="/images/events/crane-hook.png"
-                  alt=""
-                  width={1024}
-                  height={1280}
-                  sizes="(min-width: 901px) 17vw, 22vw"
-                />
+                <CraneHoist className={styles.hook} />
               </div>
             </div>
           </div>
