@@ -67,6 +67,4 @@ Each event has server-rendered content, an absolute canonical URL, Open Graph an
 
 Static public pages reuse the metadata helper. Keep canonical paths consistent with the route’s URL. Robots.txt points crawlers to the sitemap. Authentication pages allow crawlers to read the noindex directive and stay out of the sitemap. Apply the same noindex policy to future private layouts and enforce authorization on the server for protected data.
 
-## Branches and pull requests
 
-Branch from current main, for example `feat/events-list`, `fix/event-canonical` or `docs/local-setup`. Keep one feature or infrastructure change per PR. Coordinate shared navigation and config changes with other contributors. Include affected paths, verification commands and results, and any changes to data or environment contracts. For SEO changes, inspect the served HTML, status codes and sitemap with the production server running.
