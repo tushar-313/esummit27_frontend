@@ -110,6 +110,7 @@
   min-height: max(560px, calc(100svh - 112px));
   overflow: hidden;
   border-radius: 10px;
+  background: #060708;
   padding: max(76px, 8.2%) clamp(56px, 6.2%, 92px) max(76px, 8.2%);
   box-shadow:
     0 28px 65px -12px rgb(0 0 0 / 0.72),
