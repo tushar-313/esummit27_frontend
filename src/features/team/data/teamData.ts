@@ -286,6 +286,19 @@ export const leadershipPairs: LeadershipPair[] = [
   },
 ];
 
+export const sojwalGawai: TeamMember = {
+  id: "sojwal-gawai",
+  name: "Sojwal Gawai",
+  roleLabel: "E-Cell Multimedia Head",
+  rank: "Lead",
+  subtitle: "E-Cell Multimedia Head",
+  image: "/images/team/ecell/sojwal-gawai.webp",
+  initials: "SG",
+  tag: "MULTIMEDIA HEAD",
+  tier: "pairs",
+  objectPosition: "center 35%",
+};
+
 export const domainBranches: DomainBranch[] = [
   {
     id: "domain-ca",
@@ -528,19 +541,6 @@ export const domainBranches: DomainBranch[] = [
         domainName: "Hospitality",
         objectPosition: "center 18%",
       },
-      {
-        id: "arnav-satle",
-        name: "Arnav Satle",
-        roleLabel: "Domain Co-Lead",
-        rank: "Co-Lead",
-        subtitle: "Hospitality",
-        image: "/images/team/ecell/arnav-satle.webp",
-        initials: "AS",
-        tag: "HOSPI",
-        tier: "domains",
-        domainName: "Hospitality",
-        objectPosition: "center 18%",
-      },
     ],
   },
   {
@@ -701,10 +701,12 @@ export const domainBranches: DomainBranch[] = [
         roleLabel: "SRC",
         rank: "SRC",
         subtitle: "Multimedia",
+        image: "/images/team/ecell/sanvidhan-sonkamble.webp",
         initials: "SS",
         tag: "MEDIA // SRC",
         tier: "domains",
         domainName: "Multimedia",
+        objectPosition: "center 18%",
       },
       {
         id: "hariom-chaubey",
@@ -712,10 +714,12 @@ export const domainBranches: DomainBranch[] = [
         roleLabel: "SRC",
         rank: "SRC",
         subtitle: "Multimedia",
+        image: "/images/team/ecell/hariom-chaubey.webp",
         initials: "HC",
         tag: "MEDIA // SRC",
         tier: "domains",
         domainName: "Multimedia",
+        objectPosition: "center 18%",
       },
     ],
   },

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import {
   domainBranches,
+  sojwalGawai,
   headMembers,
   leadershipPairs,
   presidentMember,
@@ -226,6 +227,12 @@ export function TeamHighway() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className={styles.centerHighwayDomain}>
+              <div className={styles.centerHighwayCards}>
+                <SpeakerStyleMemberCard member={sojwalGawai} size="pair" />
+              </div>
             </div>
           </section>
 
