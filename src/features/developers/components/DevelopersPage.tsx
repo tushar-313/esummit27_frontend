@@ -166,11 +166,13 @@ export default function DevelopersPage() {
           </div>
 
           <div className={styles.presidentWrap}>
-            <SpeakerStyleMemberCard
-              member={srcDev.member}
-              size="head"
-              links={{ linkedin: srcDev.linkedin, github: srcDev.github }}
-            />
+            <div className={styles.centerHighwayCards}>
+              <SpeakerStyleMemberCard
+                member={srcDev.member}
+                size="head"
+                links={{ linkedin: srcDev.linkedin, github: srcDev.github }}
+              />
+            </div>
           </div>
 
           <div className={styles.presidentFork} aria-hidden="true">

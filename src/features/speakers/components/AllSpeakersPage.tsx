@@ -22,7 +22,7 @@ interface AllSpeakersPageProps {
 export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPageProps) {
   const leftSpeaker = currentSpeakers[0];
   const rightSpeaker = currentSpeakers[1];
-  const workshopSpeakers = currentSpeakers.slice(2, 6);
+  const workshopSpeakers = currentSpeakers.slice(2);
   const [revealedLeft, setRevealedLeft] = useState(false);
   const [revealedRight, setRevealedRight] = useState(false);
   const bothRevealed = revealedLeft && revealedRight;
@@ -54,6 +54,7 @@ export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPa
               <h2 className={styles.featuredSpeakerName}>{leftSpeaker.name}</h2>
               <p className={styles.featuredSpeakerRole}>{leftSpeaker.role}</p>
               <p className={styles.featuredSpeakerCompany}>{leftSpeaker.company}</p>
+              <p className={styles.featuredSpeakerDate}>30th Jan 2027</p>
               <Link
                 href="/register"
                 className={styles.featuredRegisterBtn}
@@ -114,6 +115,7 @@ export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPa
               <h2 className={styles.featuredSpeakerName}>{rightSpeaker.name}</h2>
               <p className={styles.featuredSpeakerRole}>{rightSpeaker.role}</p>
               <p className={styles.featuredSpeakerCompany}>{rightSpeaker.company}</p>
+              <p className={styles.featuredSpeakerDate}>30th Jan 2027</p>
               <Link
                 href="/register"
                 className={styles.featuredRegisterBtn}
