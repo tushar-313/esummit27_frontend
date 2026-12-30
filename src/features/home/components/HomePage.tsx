@@ -5,6 +5,7 @@ import styles from "./HomePage.module.css";
 import { CursorGlow } from "./CursorGlow";
 import { ESummitLogo } from "./ESummitLogo";
 import { HomeHero, type ShutterState } from "./HomeHero";
+import { HighlightsSection } from "./HighlightsSection";
 import { IndustryPartnersSection } from "./IndustryPartnersSection";
 import { ToolboxSection } from "./ToolboxSection";
 import { WorkshopsSection } from "./WorkshopsSection";
@@ -125,6 +126,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
       />
       <IndustryPartnersSection shutterState={shutterState} />
       <WorkshopsSection shutterState={shutterState} />
+      <HighlightsSection shutterState={shutterState} />
       <SpeakersPage speakers={speakers} home shutterState={shutterState} />
 
       {shutterState !== "open" && (

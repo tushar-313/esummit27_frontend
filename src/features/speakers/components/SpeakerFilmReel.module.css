@@ -4,7 +4,7 @@
   border-top: 1.5px solid rgba(255, 196, 155, 0.65);
   border-bottom: 1.5px solid rgba(255, 196, 155, 0.65);
   background: transparent;
-  padding: 18px 0;
+  padding: 14px 0;
   overflow: hidden;
 }
 
@@ -31,13 +31,13 @@
 .marqueeGroup {
   display: flex;
   align-items: stretch;
-  gap: clamp(16px, 2vw, 26px);
-  padding-right: clamp(16px, 2vw, 26px);
+  gap: clamp(12px, 1.5vw, 20px);
+  padding-right: clamp(12px, 1.5vw, 20px);
 }
 
 .reelItem {
   display: block;
-  width: clamp(210px, 21vw, 285px);
+  width: clamp(165px, 16vw, 220px);
   flex-shrink: 0;
   text-decoration: none;
   color: inherit;

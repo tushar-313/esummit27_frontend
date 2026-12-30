@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useScrollReveal } from "@/features/home/hooks/useScrollReveal";
@@ -9,8 +9,6 @@ import styles from "./ToolboxSection.module.css";
 
 type ToolboxId = "about" | "events" | "workshops" | "speakers";
 type ClockPosition = "top" | "right" | "bottom" | "left";
-
-const ANTICLOCKWISE_RING: ClockPosition[] = ["top", "left", "bottom", "right"];
 
 interface ToolboxItem {
   id: ToolboxId;
@@ -37,11 +35,8 @@ export function ToolboxSection({
   onSpotlightChange,
 }: ToolboxSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const cardRefs = useRef<Partial<Record<ToolboxId, HTMLDivElement | null>>>({});
-  const prevRectsRef = useRef<Partial<Record<ToolboxId, DOMRect>>>({});
   const [hoveredId, setHoveredId] = useState<ToolboxId | null>(null);
   const [openId, setOpenId] = useState<ToolboxId | null>(null);
-  const [rotationStep, setRotationStep] = useState(0);
 
   useScrollReveal(sectionRef);
 
@@ -116,53 +111,6 @@ export function ToolboxSection({
     onSpotlightChange?.(spotlightId !== null);
   }, [spotlightId, onSpotlightChange]);
 
-  useEffect(() => {
-    if (shutterState !== "open" || hoveredId !== null || openId !== null) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const timer = window.setInterval(() => {
-      // Snapshot current bounding rects right before shifting slots anticlockwise
-      const snapshot: Partial<Record<ToolboxId, DOMRect>> = {};
-      (Object.keys(cardRefs.current) as ToolboxId[]).forEach((id) => {
-        const el = cardRefs.current[id];
-        if (el) snapshot[id] = el.getBoundingClientRect();
-      });
-      prevRectsRef.current = snapshot;
-      setRotationStep((prev) => (prev + 1) % 4);
-    }, 1500);
-
-    return () => window.clearInterval(timer);
-  }, [shutterState, hoveredId, openId]);
-
-  useLayoutEffect(() => {
-    const prevRects = prevRectsRef.current;
-    if (Object.keys(prevRects).length === 0) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    (Object.keys(prevRects) as ToolboxId[]).forEach((id) => {
-      const el = cardRefs.current[id];
-      const prevRect = prevRects[id];
-      if (!el || !prevRect) return;
-      const nextRect = el.getBoundingClientRect();
-      const dx = prevRect.left - nextRect.left;
-      const dy = prevRect.top - nextRect.top;
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-
-      el.animate(
-        [
-          { transform: `translate3d(${dx}px, ${dy}px, 0)` },
-          { transform: "translate3d(0, 0, 0)" },
-        ],
-        {
-          duration: 540,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-        },
-      );
-    });
-
-    prevRectsRef.current = {};
-  }, [rotationStep]);
-
   return (
     <section
       ref={sectionRef}
@@ -206,11 +154,7 @@ export function ToolboxSection({
           </div>
 
           {items.map((item, index) => {
-            const baseIdx = ANTICLOCKWISE_RING.indexOf(item.clockPosition);
-            const activeClock =
-              baseIdx >= 0
-                ? ANTICLOCKWISE_RING[(baseIdx + rotationStep) % 4]
-                : item.clockPosition;
+            const activeClock = item.clockPosition;
             const isOpen = openId === item.id;
             const isHovered = hoveredId === item.id;
             const isFocused = !openId && isHovered;
@@ -221,9 +165,6 @@ export function ToolboxSection({
             return (
               <div
                 key={item.id}
-                ref={(el) => {
-                  cardRefs.current[item.id] = el;
-                }}
                 className={styles.card}
                 data-clock={activeClock}
                 data-reveal=""
