@@ -161,7 +161,10 @@ export function WorkshopsSection({ shutterState = "open" }: { shutterState?: Shu
                   <div className={styles.cardLeft}>
                     <div className={styles.cardLeftTop}>
                       <h3>{workshop.shortTitle}</h3>
-                      <OrganizerLogo slug={workshop.slug} />
+                      <div className={styles.cardLogoRow}>
+                        <OrganizerLogo slug={workshop.slug} />
+                        <p className={styles.cardEssence}>{workshop.summary}</p>
+                      </div>
                     </div>
 
                     <Link
