@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, MapPin, Users } from "lucide-react";
+import { ArrowUpRight, CalendarDays, MapPin } from "lucide-react";
 import type { SummitEvent } from "@/features/events/types/event";
 import { EventRegistration } from "./EventRegistration";
 import styles from "./EventEditorial.module.css";
@@ -36,8 +36,7 @@ export function EventDetailsContent({ event, bayLabel }: { event: SummitEvent; b
           <div className={styles.leftMeta}>
             {dateOnly && <span className={styles.infoTablet}><CalendarDays size={14} aria-hidden="true" />{dateOnly}</span>}
             {event.venue && <span className={styles.infoTablet}><MapPin size={14} aria-hidden="true" />{event.venue}</span>}
-            {event.teamSize && <span className={styles.infoTablet}><Users size={14} aria-hidden="true" />{event.teamSize}</span>}
-            {fee && <span className={styles.infoTablet}>Fee: {fee}</span>}
+            {event.duration && <span className={styles.infoTablet}>Duration: {event.duration}</span>}
             {event.deadline && !/^(TBA|To be decided)$/i.test(event.deadline) && (
               <span className={styles.infoTablet}>Deadline: {event.deadline}</span>
             )}
@@ -52,13 +51,38 @@ export function EventDetailsContent({ event, bayLabel }: { event: SummitEvent; b
           </Link>
         </div>
 
-        {prize && <section className={`${styles.section} ${styles.sectionBox} ${styles.prizesInline}`} data-motion-reveal><div className={styles.sectionHeading}><h2>Prizes & rewards</h2><span>THE STAKES</span></div><div className={styles.prizes}>
-          <div><span>Total prize pool</span><strong>{prize.total}</strong>{prize.note && <p>{prize.note}</p>}</div>
-          {[['First place', prize.first], ['Second place', prize.second], ['Third place', prize.third]].filter(([, value]) => value).map(([label, value]) => <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
-        </div></section>}
+        <section className={`${styles.section} ${styles.sectionBox} ${styles.prizesInline}`} data-motion-reveal>
+          <div className={styles.sectionHeading}>
+            <h2>Key overview</h2>
+            <span>ESSENTIALS</span>
+          </div>
+          <div className={styles.prizes}>
+            <div>
+              <span>Eligibility</span>
+              <strong>{event.eligibility ?? "College students"}</strong>
+            </div>
+            <div>
+              <span>Team size</span>
+              <strong>{event.teamSize ?? "TBA"}</strong>
+            </div>
+            <div>
+              <span>Prize pool</span>
+              <strong>{prize?.total ?? "TBA"}</strong>
+              {prize?.note && <p>{prize.note}</p>}
+            </div>
+            <div>
+              <span>Participation fee</span>
+              <strong>{fee ?? "TBA"}</strong>
+            </div>
+          </div>
+        </section>
       </div>
       <div id="event-registration" className={styles.registrationColumn}><EventRegistration facts={[
-        { label: 'Event date', value: dateOnly }, { label: 'Venue', value: event.venue }, { label: 'Team size', value: event.teamSize }, { label: 'Registration fee', value: fee }, { label: 'Deadline', value: event.deadline },
+        { label: 'Event date', value: dateOnly },
+        { label: 'Venue', value: event.venue },
+        { label: 'Duration', value: event.duration },
+        { label: 'Team size', value: event.teamSize },
+        { label: 'Registration fee', value: fee },
       ]} contacts={event.organizers} /></div>
     </div>
     <div className={styles.sectionsGrid}>

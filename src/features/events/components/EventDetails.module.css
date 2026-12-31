@@ -130,7 +130,7 @@
 .container[data-color="yellow"] {
   --stage-scrim: linear-gradient(180deg, rgba(24, 14, 2, 0.22) 0%, rgba(24, 14, 2, 0.12) 100%);
   --ev-surface: rgba(46, 30, 6, 0.68);
-  --ev-card: rgba(38, 24, 4, 0.76);
+  --ev-card: rgba(38, 24, 4, 0.78);
   --ev-border: rgba(56, 217, 169, 0.45);
   --ev-accent: #0ca678;
   --ev-title: #38d9a9;
@@ -140,69 +140,69 @@
 
 .container[data-color="pink"] {
   --stage-scrim: linear-gradient(180deg, rgba(40, 6, 24, 0.14) 0%, rgba(40, 6, 24, 0.08) 100%);
-  --ev-surface: rgba(62, 12, 38, 0.62);
-  --ev-card: rgba(50, 8, 30, 0.72);
-  --ev-border: rgba(255, 142, 198, 0.4);
-  --ev-accent: #ff5722;
-  --ev-title: #ff6b3d;
-  --ev-subtitle: #ff946b;
-  --ev-bullet: #ff6b35;
+  --ev-surface: rgba(58, 12, 36, 0.64);
+  --ev-card: rgba(46, 8, 28, 0.74);
+  --ev-border: rgba(250, 162, 193, 0.42);
+  --ev-accent: #e64980;
+  --ev-title: #ffadd2;
+  --ev-subtitle: #f3d9fa;
+  --ev-bullet: #f783ac;
 }
 
 .container[data-color="orange"] {
   --stage-scrim: linear-gradient(180deg, rgba(36, 12, 2, 0.14) 0%, rgba(36, 12, 2, 0.08) 100%);
   --ev-surface: rgba(58, 20, 4, 0.68);
-  --ev-card: rgba(46, 16, 4, 0.76);
-  --ev-border: rgba(77, 171, 247, 0.45);
-  --ev-accent: #1098ad;
-  --ev-title: #4dabf7;
-  --ev-subtitle: #63e6be;
-  --ev-bullet: #4dabf7;
+  --ev-card: rgba(46, 16, 4, 0.78);
+  --ev-border: rgba(102, 217, 232, 0.45);
+  --ev-accent: #0c8599;
+  --ev-title: #66d9e8;
+  --ev-subtitle: #a5d8ff;
+  --ev-bullet: #66d9e8;
 }
 
 .container[data-color="red"] {
   --stage-scrim: linear-gradient(180deg, rgba(36, 4, 4, 0.14) 0%, rgba(36, 4, 4, 0.08) 100%);
-  --ev-surface: rgba(58, 10, 10, 0.62);
-  --ev-card: rgba(46, 8, 8, 0.72);
-  --ev-border: rgba(255, 124, 104, 0.42);
-  --ev-accent: #ff5722;
-  --ev-title: #ff6b3d;
-  --ev-subtitle: #ff946b;
-  --ev-bullet: #ff6b35;
+  --ev-surface: rgba(56, 10, 10, 0.64);
+  --ev-card: rgba(44, 8, 8, 0.74);
+  --ev-border: rgba(255, 209, 102, 0.4);
+  --ev-accent: #e03131;
+  --ev-title: #ffd166;
+  --ev-subtitle: #ffc9c9;
+  --ev-bullet: #ffd166;
 }
 
 .container[data-color="dark-green"] {
   --stage-scrim: linear-gradient(180deg, rgba(4, 24, 12, 0.14) 0%, rgba(4, 24, 12, 0.08) 100%);
-  --ev-surface: rgba(6, 38, 18, 0.62);
-  --ev-card: rgba(4, 28, 13, 0.72);
-  --ev-border: rgba(112, 232, 156, 0.38);
-  --ev-accent: #ff5722;
-  --ev-title: #ff6b3d;
-  --ev-subtitle: #ff946b;
-  --ev-bullet: #ff6b35;
+  --ev-surface: rgba(6, 38, 18, 0.64);
+  --ev-card: rgba(4, 28, 13, 0.74);
+  --ev-border: rgba(140, 233, 154, 0.4);
+  --ev-accent: #f14500;
+  --ev-title: #ffd166;
+  --ev-subtitle: #8ce99a;
+  --ev-bullet: #8ce99a;
 }
 
 .container[data-color="royal-blue"],
 .container[data-color="blue"] {
   --stage-scrim: linear-gradient(180deg, rgba(4, 16, 44, 0.14) 0%, rgba(4, 16, 44, 0.08) 100%);
-  --ev-surface: rgba(8, 26, 72, 0.62);
-  --ev-card: rgba(6, 20, 56, 0.72);
-  --ev-border: rgba(124, 184, 255, 0.4);
-  --ev-accent: #ff5722;
-  --ev-title: #ff6b3d;
-  --ev-subtitle: #ff946b;
-  --ev-bullet: #ff6b35;
+  --ev-surface: rgba(8, 26, 72, 0.64);
+  --ev-card: rgba(6, 20, 56, 0.74);
+  --ev-border: rgba(116, 192, 252, 0.42);
+  --ev-accent: #1c7ed6;
+  --ev-title: #74c0fc;
+  --ev-subtitle: #bae6fd;
+  --ev-bullet: #74c0fc;
 }
 
 .container[data-color="purple"] {
   --stage-scrim: linear-gradient(180deg, rgba(20, 6, 36, 0.14) 0%, rgba(20, 6, 36, 0.08) 100%);
-  --ev-surface: rgba(36, 12, 62, 0.62);
-  --ev-card: rgba(28, 8, 48, 0.72);
-  --ev-border: rgba(206, 148, 255, 0.4);
-  --ev-accent: #ff5722;
-  --ev-title: #ff6b3d;
-  --ev-subtitle: #ff946b;
-  --ev-bullet: #ff6b35;
+  --ev-surface: rgba(36, 12, 62, 0.64);
+  --ev-card: rgba(28, 8, 48, 0.74);
+  --ev-border: rgba(208, 191, 255, 0.42);
+  --ev-accent: #7950f2;
+  --ev-title: #e5dbff;
+  --ev-subtitle: #eebefa;
+  --ev-bullet: #d0bfff;
 }
 
 /* Exact container-image framing so corner twistlocks, hazard bars & ribs frame the card cleanly */

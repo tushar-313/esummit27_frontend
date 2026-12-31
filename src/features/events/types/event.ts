@@ -33,6 +33,8 @@ export interface SummitEvent {
   unstopUrl?: string | null;
   deadline?: string;
   teamSize?: string;
+  eligibility?: string;
+  duration?: string;
   asset: string;
   color: string;
   status: "draft" | "published";
