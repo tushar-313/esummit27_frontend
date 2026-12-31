@@ -104,8 +104,52 @@
 @media (min-width: 800px) {
   .timerWrap { margin-top: 12px; gap: 10px; }
   .unitGroup { gap: 10px; }
-  .tile { min-width: 98px; min-height: 72px; padding: 5px 10px; background: rgb(30 31 35 / 55%); border-color: rgb(255 255 255 / 18%); border-radius: 9px; box-shadow: none; }
-  .tileValue { font-size: 42px; font-family: var(--font-anybody), sans-serif; }
-  .tileLabel { font-size: 9px; letter-spacing: .24em; color: #fff; }
-  .separator span { background: #404147; box-shadow: none; }
+  .tile {
+    min-width: 98px;
+    min-height: 72px;
+    padding: 5px 10px;
+    background: linear-gradient(180deg, rgba(38, 39, 46, 0.76) 0%, rgba(16, 17, 21, 0.88) 100%);
+    border: 1px solid rgba(255, 154, 92, 0.32);
+    border-top: 2px solid #f14500;
+    border-radius: 9px;
+    box-shadow:
+      0 10px 24px rgba(0, 0, 0, 0.55),
+      inset 0 1px 10px rgba(241, 69, 0, 0.14);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+  }
+  .tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 224, 170, 0.16) 50%, transparent 70%);
+    transform: translateX(-140%);
+    animation: timerSheen 5.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .tile:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 188, 120, 0.7);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 18px rgba(241, 69, 0, 0.32);
+  }
+  .tileValue {
+    font-size: 42px;
+    font-family: var(--font-anybody), sans-serif;
+    text-shadow: 0 0 16px rgba(241, 69, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.75);
+  }
+  .tileLabel { font-size: 9px; letter-spacing: .24em; color: #ffc49b; }
+  .separator span {
+    background: #f14500;
+    box-shadow: 0 0 10px rgba(241, 69, 0, 0.9);
+    animation: colonPulse 1.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes timerSheen {
+  0%, 72% { transform: translateX(-140%); }
+  100% { transform: translateX(140%); }
+}
+
+@keyframes colonPulse {
+  0% { opacity: 0.45; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.25); }
 }

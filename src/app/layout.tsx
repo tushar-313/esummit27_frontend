@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Anybody, Archivo_Black, Cuprum, Orbitron, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionSystem } from "@/components/layout/MotionSystem";
+import { RouteShutter } from "@/components/layout/RouteShutter";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${archivoBlack.variable} ${anton.variable} ${anybody.variable} ${cuprum.variable} ${playfairDisplay.variable} ${orbitron.variable} ${plusJakarta.variable}`}
     >
       <body>
+        <RouteShutter />
         <MotionSystem>{children}</MotionSystem>
       </body>
     </html>

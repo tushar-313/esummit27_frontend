@@ -59,6 +59,79 @@ body[data-home-shutter="active"] .site-footer {
   :focus-visible { outline: 2px solid #ffad7e; outline-offset: 5px; }
   [id] { scroll-margin-top: 125px; }
 }
+
+main h1[data-glaze-text],
+main h2[data-glaze-text] {
+  position: relative;
+}
+
+main h1[data-glaze-text]::after,
+main h2[data-glaze-text]::after {
+  content: attr(data-glaze-text);
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image: linear-gradient(
+    112deg,
+    transparent 0%,
+    transparent 44%,
+    rgba(165, 178, 196, 0.6) 47%,
+    rgba(255, 255, 255, 0.98) 50%,
+    rgba(165, 178, 196, 0.6) 53%,
+    transparent 56%,
+    transparent 100%
+  );
+  background-size: 300% 100%;
+  background-position: 180% 0;
+  opacity: 0;
+  text-shadow: none;
+  pointer-events: none;
+}
+
+main h1[data-glaze-text][data-glaze-active="true"]::after,
+main h2[data-glaze-text][data-glaze-active="true"]::after {
+  animation: letterGlazeSweep 1750ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 80ms both;
+}
+
+main h1:not([data-glaze-text])[data-glaze-active="true"],
+main h2:not([data-glaze-text])[data-glaze-active="true"] {
+  animation: headingGlowPulse 1400ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+@keyframes letterGlazeSweep {
+  0% {
+    opacity: 0;
+    background-position: 180% 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: -120% 0;
+  }
+}
+
+@keyframes headingGlowPulse {
+  0%, 100% { filter: brightness(1); }
+  45% { filter: brightness(1.32) drop-shadow(0 0 12px rgba(255, 210, 145, 0.45)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  main h1[data-glaze-text]::after,
+  main h2[data-glaze-text]::after {
+    display: none;
+  }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

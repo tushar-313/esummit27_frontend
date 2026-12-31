@@ -12,6 +12,7 @@ export function MotionSystem({ children }: { children: ReactNode }) {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const animations = new Set<Animation>();
     const observed = new WeakSet<Element>();
+    const observedTitles = new WeakSet<Element>();
     const animate = (element: Element, distance: number) => {
       if (media.matches) return;
       const keyframes =
@@ -32,11 +33,37 @@ export function MotionSystem({ children }: { children: ReactNode }) {
         observer.unobserve(entry.target);
       });
     }, { threshold: .08 });
-    const scan = () => document.querySelectorAll("main [data-motion-reveal], main section > header, main article > header").forEach((element) => {
-      if (observed.has(element)) return;
-      observed.add(element);
-      observer.observe(element);
-    });
+
+    const titleObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (media.matches) return;
+        const el = entry.target as HTMLElement;
+        if (entry.isIntersecting) {
+          el.removeAttribute("data-glaze-active");
+          void el.offsetWidth;
+          el.setAttribute("data-glaze-active", "true");
+        } else {
+          el.removeAttribute("data-glaze-active");
+        }
+      });
+    }, { threshold: 0.05 });
+
+    const scan = () => {
+      document.querySelectorAll("main [data-motion-reveal], main section > header, main article > header").forEach((element) => {
+        if (observed.has(element)) return;
+        observed.add(element);
+        observer.observe(element);
+      });
+      document.querySelectorAll("main h1, main h2").forEach((heading) => {
+        if (observedTitles.has(heading)) return;
+        observedTitles.add(heading);
+        if (heading.children.length === 0 && heading.textContent?.trim()) {
+          heading.setAttribute("data-glaze-text", heading.textContent);
+        }
+        titleObserver.observe(heading);
+      });
+    };
+
     const frame = requestAnimationFrame(() => {
       if (pathname === "/events") return;
       const main = document.querySelector("main");
@@ -50,6 +77,7 @@ export function MotionSystem({ children }: { children: ReactNode }) {
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      titleObserver.disconnect();
       mutations.disconnect();
       animations.forEach((animation) => animation.cancel());
       media.removeEventListener("change", reduce);

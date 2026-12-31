@@ -1,17 +1,18 @@
 import type { SummitEvent } from "@/features/events/types/event";
 
-// Title-safe framing for the supplied artwork, after the full-poster reveal.
-export const posterCrops: Record<string, { position: string; ratio: number }> = {
-  "forge-a-thon.webp": { position: "center 36%", ratio: 7 },
-  "ipl-auction.webp": { position: "center 43%", ratio: 4.2 },
-  "pitchers.webp": { position: "center 30%", ratio: 5.6 },
-  "merger.webp": { position: "center 30%", ratio: 6 },
-  "rebranding-wars.webp": { position: "center 39%", ratio: 3.5 },
-  "startup-street.webp": { position: "center 34%", ratio: 4.2 },
-  "arthniti.webp": { position: "center 30%", ratio: 5 },
-  "case-study.webp": { position: "center 30%", ratio: 6 },
-  "ai-workshop.webp": { position: "center 35%", ratio: 4.2 },
-  "finance-workshop.webp": { position: "center 35%", ratio: 4.2 },
+// Fraction of each supplied poster containing the logos and complete heading.
+// The full artwork is retained during the opening reveal.
+export const posterHeadingFractions: Record<string, number> = {
+  "forge-a-thon.webp": 0.48,
+  "ipl-auction.webp": 0.66,
+  "pitchers.webp": 0.53,
+  "merger.webp": 0.48,
+  "rebranding-wars.webp": 0.66,
+  "startup-street.webp": 0.60,
+  "arthniti.webp": 0.65,
+  "case-study.webp": 0.50,
+  "ai-workshop.webp": 0.64,
+  "finance-workshop.webp": 0.76,
 };
 
 export const fallbackPoster = {
@@ -26,7 +27,6 @@ export const eventPosters: Record<string, { src: string; alt: string }> = {
   merger: { src: "/images/events/posters/merger.webp", alt: "MergeX event poster" },
   "rebranding-wars": { src: "/images/events/posters/rebranding-wars.webp", alt: "Rebranding Wars event poster" },
   "startup-street": { src: "/images/events/posters/startup-street.webp", alt: "Startup Street event poster" },
-  workshops: { src: "/images/events/posters/ai-workshop.webp", alt: "AI content creation workshop poster" },
   arthniti: { src: "/images/events/posters/arthniti.webp", alt: "Arthniti event poster" },
   "case-study": { src: "/images/events/posters/case-study.webp", alt: "Case Zero event poster" },
 };
