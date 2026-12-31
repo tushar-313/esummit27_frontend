@@ -54,22 +54,24 @@ export function ESummitLogo({ variant = "shutter", priority = true }: ESummitLog
     const startTime = performance.now();
 
     const letterBursts = [
-      { time: 260, x: 0.14, y: 0.56, sx: 0.08, sy: 0.28, count: 44, speed: 0.9, fired: false },
-      { time: 600, x: 0.30, y: 0.58, sx: 0.08, sy: 0.26, count: 46, speed: 0.95, fired: false },
-      { time: 940, x: 0.48, y: 0.52, sx: 0.10, sy: 0.30, count: 50, speed: 1.0, fired: false },
-      { time: 1280, x: 0.66, y: 0.56, sx: 0.09, sy: 0.28, count: 48, speed: 0.95, fired: false },
-      { time: 1620, x: 0.79, y: 0.58, sx: 0.05, sy: 0.24, count: 42, speed: 0.9, fired: false },
-      { time: 1960, x: 0.87, y: 0.52, sx: 0.07, sy: 0.28, count: 50, speed: 1.0, fired: false },
-      { time: 2460, x: 0.92, y: 0.58, sx: 0.06, sy: 0.36, count: 145, speed: 1.4, fired: false },
-      { time: 2580, x: 0.92, y: 0.74, sx: 0.05, sy: 0.26, count: 80, speed: 1.15, fired: false },
+      { time: 260, x: 0.14, y: 0.56, sx: 0.10, sy: 0.34, count: 14, speed: 0.55, fired: false },
+      { time: 600, x: 0.30, y: 0.58, sx: 0.10, sy: 0.32, count: 14, speed: 0.55, fired: false },
+      { time: 940, x: 0.48, y: 0.52, sx: 0.12, sy: 0.34, count: 16, speed: 0.6, fired: false },
+      { time: 1280, x: 0.66, y: 0.56, sx: 0.11, sy: 0.32, count: 15, speed: 0.55, fired: false },
+      { time: 1620, x: 0.79, y: 0.58, sx: 0.06, sy: 0.28, count: 12, speed: 0.5, fired: false },
+      { time: 1960, x: 0.87, y: 0.52, sx: 0.08, sy: 0.32, count: 15, speed: 0.55, fired: false },
+      { time: 2460, x: 0.93, y: 0.58, sx: 0.06, sy: 0.34, count: 22, speed: 0.7, fired: false },
     ];
 
     const spawnBurst = (cx: number, cy: number, spreadX: number, spreadY: number, count: number, speedMul = 1) => {
       for (let i = 0; i < count; i++) {
+        // Emit tightly around the letter boundary rather than exploding from the center
         const angle = Math.random() * Math.PI * 2;
-        const speed = (2.8 + Math.random() * 11.2) * speedMul;
-        const sx = cx + (Math.random() - 0.5) * spreadX;
-        const sy = cy + (Math.random() - 0.5) * spreadY;
+        const speed = (1.6 + Math.random() * 4.2) * speedMul;
+        const edgeX = Math.cos(angle) * (spreadX * 0.52);
+        const edgeY = Math.sin(angle) * (spreadY * 0.52);
+        const sx = cx + edgeX + (Math.random() - 0.5) * 14;
+        const sy = cy + edgeY + (Math.random() - 0.5) * 14;
         const r = Math.random();
         sparks.push({
           x: sx,
@@ -77,11 +79,11 @@ export function ESummitLogo({ variant = "shutter", priority = true }: ESummitLog
           px: sx,
           py: sy,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - Math.random() * 3.2,
+          vy: Math.sin(angle) * speed - Math.random() * 1.2,
           life: 0,
-          maxLife: 24 + Math.random() * 36,
-          size: 1.2 + Math.random() * 2.3,
-          hue: r < 0.28 ? "white" : r < 0.68 ? "gold" : "orange",
+          maxLife: 14 + Math.random() * 14,
+          size: 0.75 + Math.random() * 0.85,
+          hue: r < 0.35 ? "white" : r < 0.75 ? "gold" : "orange",
         });
       }
     };
