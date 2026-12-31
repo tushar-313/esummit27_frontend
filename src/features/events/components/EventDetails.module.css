@@ -49,7 +49,7 @@
   position: relative;
   z-index: 5;
   width: 100%;
-  padding: 16px clamp(16px, 3vw, 48px) 28px;
+  padding: 12px clamp(16px, 3vw, 48px) 24px;
 }
 
 .inner {
@@ -58,8 +58,12 @@
   margin: 0 auto;
 }
 
+.inner:has(.posterZone) {
+  max-width: min(1480px, calc((100svh - 140px) * 16 / 9 + 96px));
+}
+
 .topRow {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .back {
@@ -260,13 +264,13 @@
   animation: posterLift 3000ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.posterImage {
+.posterImage,
+.posterImageFull {
   object-fit: cover;
   object-position: var(--poster-position, center);
 }
 
 .posterImageFull {
-  object-fit: contain;
   object-position: center;
 }
 
@@ -304,7 +308,7 @@
 @keyframes posterLift {
   0% {
     opacity: 0;
-    width: min(100%, calc((100svh - 175px) * 16 / 9));
+    width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     clip-path: inset(46% 8% round 12px);
@@ -313,7 +317,7 @@
 
   10% {
     opacity: 1;
-    width: min(100%, calc((100svh - 175px) * 16 / 9));
+    width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     clip-path: inset(0 round 8px);
@@ -323,7 +327,7 @@
   16.6667%,
   66.6667% {
     opacity: 1;
-    width: min(100%, calc((100svh - 175px) * 16 / 9));
+    width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     clip-path: inset(0 round 8px);
