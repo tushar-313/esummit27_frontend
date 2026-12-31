@@ -244,9 +244,18 @@
   flex-direction: column;
 }
 
-.container:has(.posterZone) .containerInner {
+.container[data-poster-phase="loading"] .containerInner,
+.container[data-poster-phase="reveal"] .containerInner {
+  opacity: 0;
+  transform: translateY(18px);
+  pointer-events: none;
+}
+
+.container[data-poster-phase="docked"] .containerInner {
   width: 100%;
-  animation: detailsAfterPoster 500ms ease-out 3360ms both;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 520ms ease-out 180ms, transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
 }
 
 .posterZone {
@@ -254,36 +263,55 @@
   z-index: 2;
   flex: none;
   width: 100%;
-  height: auto;
-  aspect-ratio: var(--poster-ratio, 3.5);
+  aspect-ratio: 16 / 9;
   min-height: 140px;
   margin: 0 auto 18px;
   overflow: hidden;
   border-radius: 8px;
   background: transparent;
-  animation: posterLift 3000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: aspect-ratio 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.posterImage,
-.posterImageFull {
+.container[data-poster-phase="loading"] .posterZone {
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+}
+
+.container[data-poster-phase="reveal"] .posterZone {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.container[data-poster-phase="docked"] .posterZone {
+  opacity: 1;
+  aspect-ratio: calc(16 / (9 * var(--poster-fraction, 1)));
+}
+
+.posterImage {
   object-fit: cover;
-  object-position: var(--poster-position, center);
+  object-position: top center;
+  transition: height 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.posterImageFull {
-  object-position: center;
+.container[data-poster-phase="docked"] .posterImage {
+  height: var(--poster-docked-height, 100%) !important;
+  top: 0 !important;
+  bottom: auto !important;
 }
 
 .posterZone::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  height: 25%;
+  height: 22%;
   pointer-events: none;
-  backdrop-filter: none;
-  -webkit-mask-image: linear-gradient(transparent, #000);
-  mask-image: linear-gradient(transparent, #000);
-  animation: bottomBlurReveal 360ms ease-out 3000ms both;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.28));
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.container[data-poster-phase="docked"] .posterZone::after {
+  opacity: 1;
 }
 
 .posterZone::before {
@@ -294,53 +322,6 @@
   pointer-events: none;
   background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.24) 49%, rgb(255 255 255 / 0.5) 50%, transparent 60%);
   animation: posterLightSweep 850ms ease-out 200ms both;
-}
-
-.posterImage {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, rgb(0 0 0 / 0.9) 91%, rgb(0 0 0 / 0.65) 95%, rgb(0 0 0 / 0.15) 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, rgb(0 0 0 / 0.9) 91%, rgb(0 0 0 / 0.65) 95%, rgb(0 0 0 / 0.15) 100%);
-}
-
-.posterImageFull {
-  animation: fullPosterFade 360ms ease-out 3000ms both;
-}
-
-@keyframes posterLift {
-  0% {
-    opacity: 0;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    clip-path: inset(46% 8% round 12px);
-    transform: perspective(1200px) translateY(64px) rotateX(10deg) scale(0.88);
-  }
-
-  10% {
-    opacity: 1;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    clip-path: inset(0 round 8px);
-    transform: perspective(1200px) translateY(-6px) rotateX(-1deg) scale(1);
-  }
-
-  16.6667%,
-  66.6667% {
-    opacity: 1;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    clip-path: inset(0 round 8px);
-    transform: perspective(1200px) translateY(0) rotateX(0deg) scale(1);
-  }
-
-  100% {
-    opacity: 1;
-    width: 100%;
-    height: auto;
-    aspect-ratio: var(--poster-ratio, 3.5);
-    transform: translateY(0) scale(1);
-  }
 }
 
 @keyframes posterLightSweep {
@@ -356,38 +337,6 @@
   100% {
     opacity: 0;
     transform: translateX(65%);
-  }
-}
-
-@keyframes bottomBlurReveal {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fullPosterFade {
-  from {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes detailsAfterPoster {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 

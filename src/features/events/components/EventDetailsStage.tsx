@@ -66,7 +66,15 @@ export function EventDetailsStage({
           />
           <div className={styles.containerGlare} aria-hidden="true" />
           {poster && (
-            <div className={styles.posterZone} style={{ "--poster-docked-height": `${100 / headingFraction}%` } as CSSProperties}>
+            <div
+              className={styles.posterZone}
+              style={
+                {
+                  "--poster-fraction": headingFraction,
+                  "--poster-docked-height": `${100 / headingFraction}%`,
+                } as CSSProperties
+              }
+            >
               <Image
                 src={poster.src}
                 alt={poster.alt}
