@@ -2,13 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, type PointerEvent, type ReactNode } from "react";
+import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { posterCrops } from "@/features/events/data/event-posters";
 import styles from "./EventDetails.module.css";
 
 interface EventDetailsStageProps {
   asset: string;
   title: string;
   color?: string;
+  poster?: { src: string; alt: string };
   children: ReactNode;
   backHref?: string;
   backLabel?: string;
@@ -18,11 +20,13 @@ export function EventDetailsStage({
   asset,
   title,
   color,
+  poster,
   children,
   backHref = "/events",
   backLabel = "Back to events",
 }: EventDetailsStageProps) {
   const containerTone = color?.trim().toLowerCase().replace(/\s+/g, "-");
+  const crop = posterCrops[poster?.src.split("/").pop() ?? ""];
   const containerRef = useRef<HTMLElement | null>(null);
   const rafRef = useRef(0);
 
@@ -86,6 +90,10 @@ export function EventDetailsStage({
             priority
           />
           <div className={styles.containerGlare} aria-hidden="true" />
+          {poster && <div className={styles.posterZone} style={{ "--poster-position": crop?.position ?? "center", "--poster-ratio": crop?.ratio ?? 3.5 } as CSSProperties}>
+            <Image src={poster.src} alt="" fill sizes="(min-width: 1100px) 1400px, 100vw" loading="eager" className={styles.posterImage} aria-hidden="true" />
+            <Image src={poster.src} alt={poster.alt} fill sizes="(min-width: 1100px) 1400px, 100vw" loading="eager" className={styles.posterImageFull} />
+          </div>}
           <div className={styles.containerInner}>{children}</div>
         </section>
       </div>

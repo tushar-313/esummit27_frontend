@@ -121,3 +121,44 @@
 .surface .breadcrumb { margin-bottom: 12px; }
 @media (max-width: 1100px) { .surface .detailGrid, .sectionsGrid { grid-template-columns: 1fr; } .surface .prizes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .surface .mobileRegistration { display: block; margin-top: 16px; } }
 @media (max-width: 700px) { .surface { padding: 0; } .surface .intro h1 { font-size: 26px; } .surface .registration, .surface .mainColumn, .surface .sectionBox { padding: 14px 12px; } }
+/* Shared machined-metal card treatment; content and grid geometry stay data driven. */
+.steelCutCards {
+  --metal-rim: #bd914c;
+  --metal-light: #ffe5a6;
+}
+.steelCutCards :is(.mainColumn, .sectionBox, .registration, .leftActions, .prizes > div, .contacts),
+.sparkEdge {
+  position: relative;
+  border: 1px solid var(--metal-rim, #bd914c);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgb(255 226 161 / 0.045), transparent 35%), rgb(14 17 16 / 0.84);
+  box-shadow: inset 0 1px 0 rgb(255 237 196 / 0.2), inset 0 -1px 0 rgb(0 0 0 / 0.4), 0 0 8px rgb(226 169 69 / 0.07);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.steelCutCards :is(.sectionBox, .registration, .contacts)::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 16px;
+  width: min(68px, 30%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff1cd, transparent);
+  pointer-events: none;
+}
+.steelCutCards :is(.sectionBox, .registration) { padding: clamp(16px, 1.5vw, 22px); }
+.steelCutCards .prizes > div { padding: 14px 16px; gap: 8px; }
+.steelCutCards .contacts { padding: 14px; margin-top: 18px; }
+.steelCutCards :is(.sectionBox h2, .registration h2, .contacts h3, .timeline h3) { color: #ffdc91; font-weight: 750; text-shadow: none; }
+.steelCutCards :is(.prizes span, .facts dt, .contacts small, .sectionHeading > span, .step) { color: #dcc69f; }
+.steelCutCards :is(.prizes strong, .contacts strong) { color: #fff7e8; font-weight: 750; }
+.steelCutCards :is(.prizes p, .contacts p) { color: #d8d5ce; }
+.steelCutCards :is(.timeline li, .facts > div) { border-color: rgb(219 176 98 / 0.18); }
+@media (hover: hover) {
+  .steelCutCards :is(.sectionBox, .registration, .prizes > div, .contacts):hover {
+    border-color: var(--metal-light);
+    box-shadow: inset 0 1px 0 rgb(255 237 196 / 0.32), 0 0 12px rgb(226 169 69 / 0.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steelCutCards :is(.mainColumn, .sectionBox, .registration, .leftActions, .prizes > div, .contacts), .sparkEdge { transition: none; }
+}

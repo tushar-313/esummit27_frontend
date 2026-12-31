@@ -6,6 +6,7 @@ import type { SummitEvent } from "@/features/events/types/event";
 import { eventPath } from "@/features/events/utils/event-path";
 import { workshops, workshopPath, type Workshop } from "@/features/events/data/workshops";
 import { EventDetailsContent } from "./EventDetailsContent";
+import { getEventPoster } from "@/features/events/data/event-posters";
 import { EventDetailsStage } from "./EventDetailsStage";
 import EventsPage from "./EventsPage";
 import { WorkshopsContent } from "./WorkshopsContent";
@@ -58,9 +59,9 @@ export async function EventDetails({ event, workshop }: { event: SummitEvent; wo
       {workshop ? (
         <WorkshopDetails workshop={workshop} index={workshops.findIndex((item) => item.slug === workshop.slug)} />
       ) : event.slug === "workshops" ? (
-        <WorkshopsContent asset={event.asset} bayLabel={bayLabel} />
+        <WorkshopsContent asset={event.asset} bayLabel={bayLabel} poster={getEventPoster(event)} />
       ) : (
-        <EventDetailsStage asset={event.asset} title={event.title} color={event.color}>
+        <EventDetailsStage asset={event.asset} title={event.title} color={event.color} poster={getEventPoster(event)}>
           <EventDetailsContent event={event} bayLabel={bayLabel} />
         </EventDetailsStage>
       )}

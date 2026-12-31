@@ -56,7 +56,7 @@
 
 .inner {
   width: 100%;
-  max-width: 1480px;
+  max-width: 1800px;
   margin: 0 auto;
 }
 
@@ -109,12 +109,14 @@
   --ev-bullet: #ff6b35;
   position: relative;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   box-sizing: border-box;
   min-height: max(500px, calc(100svh - 112px));
   overflow: hidden;
   border-radius: 10px;
   background: #060708;
-  padding: clamp(44px, 5vw, 66px) clamp(36px, 4.5vw, 64px);
+  padding: clamp(34px, 4vw, 54px) clamp(24px, 3.5vw, 52px);
   box-shadow:
     0 28px 65px -12px rgb(0 0 0 / 0.72),
     0 0 0 1px rgb(0 0 0 / 0.45);
@@ -240,6 +242,91 @@
   min-height: 392px;
   display: flex;
   flex-direction: column;
+}
+
+.container:has(.posterZone) .containerInner {
+  width: 100%;
+  animation: detailsAfterPoster 500ms ease-out 3360ms both;
+}
+
+.posterZone {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--poster-ratio, 3.5);
+  min-height: 140px;
+  margin: 0 auto 18px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: transparent;
+  animation: posterLift 3000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.posterImage,
+.posterImageFull {
+  object-fit: cover;
+  object-position: var(--poster-position, center);
+}
+
+.posterZone::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 25%;
+  pointer-events: none;
+  backdrop-filter: none;
+  -webkit-mask-image: linear-gradient(transparent, #000);
+  mask-image: linear-gradient(transparent, #000);
+  animation: bottomBlurReveal 360ms ease-out 3000ms both;
+}
+
+.posterZone::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: -40% -60%;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.24) 49%, rgb(255 255 255 / 0.5) 50%, transparent 60%);
+  animation: posterLightSweep 850ms ease-out 200ms both;
+}
+
+.posterImage {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, rgb(0 0 0 / 0.9) 91%, rgb(0 0 0 / 0.65) 95%, rgb(0 0 0 / 0.15) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, rgb(0 0 0 / 0.9) 91%, rgb(0 0 0 / 0.65) 95%, rgb(0 0 0 / 0.15) 100%);
+}
+
+.posterImageFull {
+  animation: fullPosterFade 360ms ease-out 3000ms both;
+}
+
+@keyframes posterLift {
+  0% { opacity: 0; height: auto; aspect-ratio: 16 / 9; clip-path: inset(46% 8% round 12px); transform: perspective(1200px) translateY(64px) rotateX(10deg) scale(0.88); }
+  10% { opacity: 1; height: auto; aspect-ratio: 16 / 9; clip-path: inset(0 round 8px); transform: perspective(1200px) translateY(-6px) rotateX(-1deg) scale(1); }
+  16.6667%, 66.6667% { opacity: 1; height: auto; aspect-ratio: 16 / 9; clip-path: inset(0 round 8px); transform: perspective(1200px) translateY(0) rotateX(0deg) scale(1); }
+  100% { opacity: 1; height: auto; aspect-ratio: var(--poster-ratio, 3.5); transform: translateY(0) scale(1); }
+}
+
+@keyframes posterLightSweep {
+  0% { opacity: 0; transform: translateX(-65%); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(65%); }
+}
+
+@keyframes bottomBlurReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fullPosterFade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes detailsAfterPoster {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Workshops use a dark editorial layer so the purple container stays visible. */
@@ -1710,6 +1797,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .posterZone::before { display: none; }
+  .posterZone,
+  .posterZone::after,
+  .posterImageFull,
+  .container:has(.posterZone) .containerInner { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .posterImageFull { opacity: 0 !important; }
   .container,
   .wordReveal,
   .titleWord,
