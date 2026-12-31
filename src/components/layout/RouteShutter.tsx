@@ -8,6 +8,10 @@ import styles from "./RouteShutter.module.css";
 
 type ShutterPhase = "idle" | "ready" | "closing" | "closed" | "opening";
 
+function isEventsPath(path: string | null): boolean {
+  return Boolean(path && (path === "/events" || path.startsWith("/events/")));
+}
+
 export function RouteShutter() {
   const pathname = usePathname();
   const router = useRouter();
@@ -122,6 +126,9 @@ export function RouteShutter() {
       // Skip same-route clicks (including hash jumps within the current page).
       if (url.pathname === pathname && url.search === window.location.search) return;
 
+      // Skip shutter when navigating between /events and individual event/workshop containers.
+      if (isEventsPath(pathname) && isEventsPath(url.pathname)) return;
+
       e.preventDefault();
       clearTimers();
 
@@ -161,12 +168,15 @@ export function RouteShutter() {
 
   // Trigger roll-up on every route change (clicked links, programmatic redirects, back/forward).
   useEffect(() => {
-    if (prevPathname.current === null) {
+    const prev = prevPathname.current;
+    if (prev === null) {
       prevPathname.current = pathname;
       return;
     }
-    if (pathname === prevPathname.current) return;
+    if (pathname === prev) return;
     prevPathname.current = pathname;
+
+    if (isEventsPath(prev) && isEventsPath(pathname)) return;
 
     if (
       typeof window !== "undefined" &&
