@@ -35,8 +35,8 @@ export const mockEvents: SummitEvent[] = [
     highlights: [
       { label: "Registration Fee", value: "₹800 per team" },
       { label: "Prize Pool", value: "₹45,000" },
-      { label: "Venue", value: "Rooms 306 and 307" },
-      { label: "Timing", value: "29th Jan – 10:00 AM onwards\n30th Jan – Until 2:00 PM (Judgement)" },
+      { label: "Venue", value: "IIIT Nagpur" },
+      { label: "Timing", value: "29th & 30th Jan 2027" },
     ],
     details: [
       {
@@ -70,13 +70,15 @@ export const mockEvents: SummitEvent[] = [
     ],
     prizePool: { total: "₹45,000", first: "₹20,000", second: "₹15,000", third: "₹10,000" },
     organizers: [
-      { name: "Krushna Sandeep Mali", role: "Event Lead", contact: "+91 85302 96969 • bt25csd037@iiitn.ac.in" },
       { name: "Agam Jain", role: "Event Lead", contact: "+91 94290 37894 • bt25csh031@iiitn.ac.in" },
+      { name: "Krushna Sandeep Mali", role: "Event Lead", contact: "+91 85302 96969 • bt25csd037@iiitn.ac.in" },
     ],
     registrationUrl: null,
     teamSize: "3–4 members",
+    eligibility: "UG students across India",
+    duration: "24 hrs + 3 hrs",
     timing: "29th Jan – 10:00 AM onwards\n30th Jan – Continues until 2:00 PM (Judgement)",
-    venue: "Rooms 306 and 307",
+    venue: "IIIT Nagpur",
     asset: "/images/events/container-hackathon.png",
     color: "dark green",
     status: "published",
@@ -88,10 +90,10 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Lead an IPL franchise! Top 10 teams from the online cricket quiz enter a live auction at IIIT Nagpur to build a high-rated Playing XI within a virtual ₹70 Crore budget.",
     highlights: [
-      { label: "Registration Fee", value: "₹50 per player (Round 1)" },
+      { label: "Registration Fee", value: "₹50 per person (Round 1)" },
       { label: "Prize Pool", value: "₹10,000" },
-      { label: "Venue", value: "Seminar Hall" },
-      { label: "Timing", value: "29th Jan – 4:00 PM to 10:00 PM" },
+      { label: "Venue", value: "IIIT Nagpur" },
+      { label: "Timing", value: "29th Jan 2027" },
     ],
     details: [
       {
@@ -114,7 +116,7 @@ export const mockEvents: SummitEvent[] = [
     timeline: [
       { title: "Registration", description: "Register on Unstop." },
       { title: "Online Quiz", description: "Top 10 quiz teams advance." },
-      { title: "Offline Auction", description: "Live franchise bidding at Seminar Hall." },
+      { title: "Offline Auction", description: "Live franchise bidding at IIIT Nagpur." },
       { title: "Results", description: "Highest Playing XI rating wins." },
     ],
     rules: [
@@ -125,13 +127,15 @@ export const mockEvents: SummitEvent[] = [
     ],
     prizePool: { total: "₹10,000", first: "₹10,000" },
     organizers: [
-      { name: "Devansh Gupta", role: "Event Lead", contact: "+91 97725 62418 • bt25csd064@iiitn.ac.in" },
       { name: "Madhur Rajore", role: "Event Lead", contact: "+91 95842 31751 • bt25csh006@iiitn.ac.in" },
+      { name: "Devansh Gupta", role: "Event Lead", contact: "+91 97725 62418 • bt25csd064@iiitn.ac.in" },
     ],
     registrationUrl: null,
     teamSize: "3–4 members",
+    eligibility: "UG & PG students",
+    duration: "6 hours",
     timing: "29th Jan – 4:00 PM to 10:00 PM",
-    venue: "Seminar Hall",
+    venue: "IIIT Nagpur",
     asset: "/images/events/container-ipl-auction.png",
     color: "red",
     status: "published",
@@ -145,8 +149,8 @@ export const mockEvents: SummitEvent[] = [
     highlights: [
       { label: "Registration Fee", value: "₹500 per team" },
       { label: "Prize Pool", value: "₹45,000" },
-      { label: "Venue", value: "Conference Hall, Rooms 301 and 302" },
-      { label: "Timing", value: "30th Jan – 10:00 AM to 4:00 PM" },
+      { label: "Venue", value: "IIIT Nagpur" },
+      { label: "Timing", value: "30th Jan 2027" },
     ],
     details: [
       {
@@ -180,12 +184,14 @@ export const mockEvents: SummitEvent[] = [
     ],
     prizePool: { total: "₹45,000", first: "₹20,000", second: "₹15,000", third: "₹10,000" },
     organizers: [
-      { name: "Daksh", role: "Event Lead", contact: "+91 92116 61560 • bt25cse088@iiitn.ac.in" },
+      { name: "Daksh Chauhan", role: "Event Lead", contact: "+91 92116 61560 • bt25cse088@iiitn.ac.in" },
     ],
     registrationUrl: null,
     teamSize: "1–4 members",
+    eligibility: "UG & PG students across India",
+    duration: "6 hours",
     timing: "30th Jan – 10:00 AM to 4:00 PM",
-    venue: "Conference Hall, Rooms 301 and 302",
+    venue: "IIIT Nagpur",
     asset: "/images/events/container-pitchers.png",
     color: "royal blue",
     status: "published",
@@ -197,10 +203,10 @@ export const mockEvents: SummitEvent[] = [
     description:
       "Combine two completely different companies and transform them into one successful business across wheel spins, a 3-hour strategy sprint, final pitch, and live investment voting.",
     highlights: [
-      { label: "Registration Fee", value: "₹500 per team" },
+      { label: "Registration Fee", value: "₹400 per team" },
       { label: "Prize Pool", value: "₹30,000" },
-      { label: "Venue", value: "Seminar Hall + Communication Lab" },
-      { label: "Timing", value: "30th Jan – 10:00 AM to 6:00 PM" },
+      { label: "Venue", value: "IIIT Nagpur" },
+      { label: "Timing", value: "30th Jan 2027" },
     ],
     details: [
       {
@@ -228,8 +234,8 @@ export const mockEvents: SummitEvent[] = [
     ],
     rules: [
       "Format: Online screening + 3-hr offline simulation + final pitch + investment round.",
-      "Task Cards:\nLevel 1: 5 points\nLevel 2: 10 points",
-      "Investment Points: 100 points per team\n(Max 30 points in any one opposing team; no self-investment)",
+      "Task Cards: Level 1 (5 points) and Level 2 (10 points).",
+      "Investment Points: 100 points per team (max 30 points in any one opposing team; no self-investment).",
       "Team size: 2–3 members; organiser decisions regarding conduct are final.",
     ],
     prizePool: { total: "₹30,000", first: "₹15,000", second: "₹10,000", third: "₹5,000" },
@@ -239,8 +245,10 @@ export const mockEvents: SummitEvent[] = [
     ],
     registrationUrl: null,
     teamSize: "2–3 members",
+    eligibility: "College students across India",
+    duration: "7 hours",
     timing: "30th Jan – 10:00 AM to 6:00 PM",
-    venue: "Seminar Hall + Communication Lab",
+    venue: "IIIT Nagpur",
     asset: "/images/events/container-merger-crash.png",
     color: "blue",
     status: "published",
@@ -254,8 +262,8 @@ export const mockEvents: SummitEvent[] = [
     highlights: [
       { label: "Registration Fee", value: "₹300 per team" },
       { label: "Prize Pool", value: "₹20,000" },
-      { label: "Venue", value: "Rooms 203 and 204" },
-      { label: "Timing", value: "29th Jan – 10:00 AM to 9:30 PM" },
+      { label: "Venue", value: "IIIT Nagpur" },
+      { label: "Timing", value: "29th Jan 2027" },
     ],
     details: [
       {
@@ -277,21 +285,25 @@ export const mockEvents: SummitEvent[] = [
     ],
     timeline: [
       { title: "Round 1 • Online", description: "Submit PPT/PDF redesign case study." },
-      { title: "Grand Finale", description: "Offline sprint with mid-event Crisis Twist." },
+      { title: "Grand Finale", description: "Offline sprint with mid-event Crisis Twist at IIIT Nagpur." },
       { title: "Pitch", description: "3–5 minute presentation to judges." },
     ],
     rules: [
       "Format: Online case study + offline design sprint (Logo / Homepage / App Screen).",
-      "Open to college students across India (2–5 members; one team per person).",
+      "Open to college students across India (2–5 members; one team per person; cross-college allowed).",
       "All work must be original; bring your own laptop or design equipment.",
       "Judges’ and organisers’ decisions are final.",
     ],
     prizePool: { total: "₹20,000", first: "₹10,000", second: "₹6,000", third: "₹4,000" },
-    organizers: defaultOrganizers,
+    organizers: [
+      { name: "Pushkar Kadam", role: "Event Lead", contact: "IIIT Nagpur" },
+    ],
     registrationUrl: null,
     teamSize: "2–5 members",
+    eligibility: "College students across India",
+    duration: "10 hours (8 + 2)",
     timing: "29th Jan – 10:00 AM to 9:30 PM",
-    venue: "Rooms 203 and 204",
+    venue: "IIIT Nagpur",
     asset: "/images/events/container-rebranding-wars.png",
     color: "pink",
     status: "published",
@@ -305,8 +317,8 @@ export const mockEvents: SummitEvent[] = [
     highlights: [
       { label: "Registration Fee", value: "₹400 per team" },
       { label: "Prize Pool", value: "₹30,000" },
-      { label: "Venue", value: "Near Fountain Area" },
-      { label: "Timing", value: "29th Jan – 5:00 PM to 10:00 PM\n30th Jan – 5:00 PM to 10:00 PM" },
+      { label: "Venue", value: "IIIT Nagpur" },
+      { label: "Timing", value: "29th & 30th Jan 2027" },
     ],
     details: [
       {
@@ -328,7 +340,7 @@ export const mockEvents: SummitEvent[] = [
     ],
     timeline: [
       { title: "Registration", description: "Register teams of 1–4 members." },
-      { title: "Event Evenings", description: "Live stall operations with surprise challenges." },
+      { title: "Event Evenings", description: "Live stall operations across 2 days at IIIT Nagpur." },
       { title: "Results", description: "Top 10 revenue teams share ₹30,000 pool." },
     ],
     rules: [
@@ -343,8 +355,10 @@ export const mockEvents: SummitEvent[] = [
     ],
     registrationUrl: null,
     teamSize: "1–4 members",
+    eligibility: "College students",
+    duration: "2 Days",
     timing: "29th Jan – 5:00 PM to 10:00 PM\n30th Jan – 5:00 PM to 10:00 PM",
-    venue: "Near Fountain Area",
+    venue: "IIIT Nagpur",
     asset: "/images/events/container-startup-street.png",
     color: "orange",
     status: "published",
@@ -358,14 +372,20 @@ export const mockEvents: SummitEvent[] = [
     highlights: [
       { label: "Registration Fee", value: "₹250 – ₹500" },
       { label: "Total Sessions", value: "3 Workshops" },
-      { label: "Venue", value: "Seminar Hall & Room 302" },
+      { label: "Venue", value: "IIIT Nagpur" },
       { label: "Timing", value: "29th & 30th Jan 2027" },
     ],
     timeline: defaultTimeline,
     rules: defaultRules,
     prizePool: defaultPrizePool,
-    organizers: defaultOrganizers,
+    organizers: [
+      { name: "Tanmay Bansal", role: "Workshop Lead", contact: "IIIT Nagpur" },
+      { name: "Atharva Trivedi", role: "Workshop Lead", contact: "IIIT Nagpur" },
+    ],
     registrationUrl: null,
+    teamSize: "Individual",
+    eligibility: "Open to all students",
+    duration: "4 hours per session",
     timing: "29th & 30th Jan 2027",
     venue: "IIIT Nagpur",
     asset: "/images/events/container-workshops.png",
@@ -387,8 +407,13 @@ export const mockEvents: SummitEvent[] = [
     timeline: defaultTimeline,
     rules: defaultRules,
     prizePool: defaultPrizePool,
-    organizers: defaultOrganizers,
+    organizers: [
+      { name: "Sneha Tripathi", role: "Event Lead", contact: "IIIT Nagpur" },
+      { name: "Harsh Sheth", role: "Event Lead", contact: "IIIT Nagpur" },
+    ],
     registrationUrl: null,
+    teamSize: "TBA",
+    eligibility: "Startups & college founders",
     timing: "29th & 30th Jan 2027",
     venue: "IIIT Nagpur",
     asset: "/images/events/container-nagpur-startup.png",
@@ -402,10 +427,10 @@ export const mockEvents: SummitEvent[] = [
     description:
       "A high-stakes business board game where teams start with ₹10,00,000, buy companies, trade 10% shares, and navigate Risk & Crisis cards to finish with the highest wealth.",
     highlights: [
-      { label: "Registration Fee", value: "₹200 per team" },
+      { label: "Registration Fee", value: "₹400 per team" },
       { label: "Prize Pool", value: "₹10,000" },
-      { label: "Venue", value: "Hall" },
-      { label: "Timing", value: "30th Jan – 10:00 AM to 6:00 PM" },
+      { label: "Venue", value: "IIIT Nagpur" },
+      { label: "Timing", value: "30th Jan 2027" },
     ],
     details: [
       {
@@ -426,8 +451,8 @@ export const mockEvents: SummitEvent[] = [
       },
     ],
     timeline: [
-      { title: "Registration", description: "₹200 per team (2–3 members)." },
-      { title: "Game Rounds", description: "Up to 2 hours per round across 30th Jan." },
+      { title: "Registration", description: "₹400 per team (2–3 members)." },
+      { title: "Game Rounds", description: "8-hour strategic board rounds across 30th Jan." },
       { title: "Results", description: "Highest combined cash and company value wins." },
     ],
     rules: [
@@ -438,13 +463,15 @@ export const mockEvents: SummitEvent[] = [
     ],
     prizePool: { total: "₹10,000", first: "₹5,000", second: "₹3,000", third: "₹2,000" },
     organizers: [
-      { name: "Saksham Patelia", role: "Event Lead", contact: "+91 86020 98247 • bt25csd033@iiitn.ac.in" },
       { name: "Yogita Singh", role: "Event Lead", contact: "+91 95556 14154 • bt25csh039@iiitn.ac.in" },
+      { name: "Saksham Patelia", role: "Event Lead", contact: "+91 86020 98247 • bt25csd033@iiitn.ac.in" },
     ],
     registrationUrl: null,
     teamSize: "2–3 members",
+    eligibility: "College students",
+    duration: "8 hours",
     timing: "30th Jan – 10:00 AM to 6:00 PM",
-    venue: "Hall",
+    venue: "IIIT Nagpur",
     asset: "/images/events/container-nagpur-startup.png",
     color: "yellow",
     status: "published",
@@ -458,8 +485,8 @@ export const mockEvents: SummitEvent[] = [
     highlights: [
       { label: "Registration Fee", value: "₹500 per team" },
       { label: "Prize Pool", value: "₹25,000" },
-      { label: "Venue", value: "Hall (2nd Floor)" },
-      { label: "Timing", value: "29th Jan – 1:30 PM to 7:00 PM" },
+      { label: "Venue", value: "IIIT Nagpur" },
+      { label: "Timing", value: "29th Jan 2027" },
     ],
     details: [
       {
@@ -480,9 +507,9 @@ export const mockEvents: SummitEvent[] = [
       },
     ],
     timeline: [
-      { title: "Registration", description: "Teams of 1–4 members." },
+      { title: "Registration", description: "Teams of 2–4 members." },
       { title: "Round 1 • Online", description: "PDF case submission (CaseZero_TeamName.pdf)." },
-      { title: "Round 2 • Boardroom", description: "8-min pitch + 4-min Q&A at Hall (2nd Floor)." },
+      { title: "Round 2 • Boardroom", description: "8-min pitch + 4-min Q&A at IIIT Nagpur." },
     ],
     rules: [
       "Format: Online PDF case submission + offline boardroom presentation.",
@@ -491,11 +518,16 @@ export const mockEvents: SummitEvent[] = [
       "Plagiarism or fabricated evidence causes disqualification; judges’ decisions are final.",
     ],
     prizePool: { total: "₹25,000", first: "₹12,000", second: "₹8,000", third: "₹5,000" },
-    organizers: defaultOrganizers,
+    organizers: [
+      { name: "Akshat Bharuka", role: "Event Lead", contact: "IIIT Nagpur" },
+      { name: "Chirag Bansal", role: "Event Lead", contact: "IIIT Nagpur" },
+    ],
     registrationUrl: null,
-    teamSize: "1–4 members",
+    teamSize: "2–4 members",
+    eligibility: "College students across India",
+    duration: "4 hours",
     timing: "29th Jan – 1:30 PM to 7:00 PM",
-    venue: "Hall (2nd Floor)",
+    venue: "IIIT Nagpur",
     asset: "/images/events/container-merger-crash.png",
     color: "blue",
     status: "published",

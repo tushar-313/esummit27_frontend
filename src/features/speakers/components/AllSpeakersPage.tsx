@@ -26,9 +26,9 @@ export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPa
   const rightSpeaker = currentSpeakers[1];
   const workshopSpeakers = currentSpeakers.slice(2);
   const [selected, setSelected] = useState<Speaker | null>(null);
-  const revealedLeft = true;
-  const revealedRight = true;
-  const bothRevealed = true;
+  const [revealedLeft, setRevealedLeft] = useState(false);
+  const [revealedRight, setRevealedRight] = useState(false);
+  const bothRevealed = revealedLeft && revealedRight;
 
   return (
     <section
@@ -68,10 +68,51 @@ export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPa
             </div>
 
             <div className={styles.featuredCardsPair}>
-              {[leftSpeaker, rightSpeaker].map((speaker) => <button type="button" key={speaker.slug} className={styles.featuredCardLink} onClick={() => setSelected(speaker)} aria-label={`Read about ${speaker.name}`} aria-haspopup="dialog">
-                <SpeakerWheelCard speaker={speaker} hideCaption />
-                <span className={styles.profileCue}>Explore profile ↗</span>
-              </button>)}
+              {revealedLeft ? (
+                <button
+                  type="button"
+                  className={styles.featuredCardLink}
+                  onClick={() => setSelected(leftSpeaker)}
+                  aria-label={`Read about ${leftSpeaker.name}`}
+                  aria-haspopup="dialog"
+                >
+                  <SpeakerWheelCard speaker={leftSpeaker} hideCaption />
+                  <span className={styles.profileCue}>Explore profile ↗</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={`${styles.featuredCardLink} ${styles.revealCardBtn}`}
+                  onClick={() => setRevealedLeft(true)}
+                  aria-label="Reveal keynote speaker 1"
+                >
+                  <SpeakerWheelCard speaker={leftSpeaker} hideCaption silhouette />
+                  <span className={styles.revealPrompt}>CLICK TO REVEAL</span>
+                </button>
+              )}
+
+              {revealedRight ? (
+                <button
+                  type="button"
+                  className={styles.featuredCardLink}
+                  onClick={() => setSelected(rightSpeaker)}
+                  aria-label={`Read about ${rightSpeaker.name}`}
+                  aria-haspopup="dialog"
+                >
+                  <SpeakerWheelCard speaker={rightSpeaker} hideCaption />
+                  <span className={styles.profileCue}>Explore profile ↗</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={`${styles.featuredCardLink} ${styles.revealCardBtn}`}
+                  onClick={() => setRevealedRight(true)}
+                  aria-label="Reveal keynote speaker 2"
+                >
+                  <SpeakerWheelCard speaker={rightSpeaker} hideCaption silhouette />
+                  <span className={styles.revealPrompt}>CLICK TO REVEAL</span>
+                </button>
+              )}
             </div>
 
             <div
