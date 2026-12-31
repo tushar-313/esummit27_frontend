@@ -79,6 +79,16 @@
   transform: translate3d(0, 0, 0);
   transition: transform 1550ms cubic-bezier(0.66, 0.02, 0.18, 1) 300ms;
   will-change: transform;
+  animation: shutterSubtleImpact 2950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shutterSubtleImpact {
+  0%, 9% { transform: translate3d(0, 0, 0); }
+  10%, 21%, 32%, 44%, 55%, 66% { transform: translate3d(0, 1.5px, 0); }
+  12%, 23%, 34%, 46%, 57%, 68% { transform: translate3d(0, 0, 0); }
+  80% { transform: translate3d(-1.5px, 2px, 0); }
+  83% { transform: translate3d(1.5px, -1px, 0); }
+  87%, 100% { transform: translate3d(0, 0, 0); }
 }
 
 .shutterStage[data-state="opening"] .shutter {
@@ -106,8 +116,8 @@
   opacity: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 46% 36% at 50% 48%, rgba(255, 168, 52, 0.34), transparent 70%),
-    radial-gradient(circle at 72% 52%, rgba(255, 224, 102, 0.42), transparent 48%);
+    radial-gradient(ellipse 46% 36% at 50% 48%, rgba(255, 196, 108, 0.38), transparent 70%),
+    radial-gradient(circle at 74% 52%, rgba(255, 236, 150, 0.48), transparent 48%);
   mix-blend-mode: screen;
   animation: shutterSparkGlow 3100ms ease-out both;
   content: "";
@@ -115,11 +125,12 @@
 
 @keyframes shutterSparkGlow {
   0%, 8% { opacity: 0; }
-  12%, 22%, 32%, 42%, 52%, 62% { opacity: 0.45; }
-  18%, 28%, 38%, 48%, 58%, 68% { opacity: 0.15; }
-  74% { opacity: 1; }
-  88% { opacity: 0.55; }
-  100% { opacity: 0.14; }
+  11%, 22%, 33%, 44%, 55%, 66% { opacity: 0.42; }
+  16%, 27%, 38%, 49%, 60%, 71% { opacity: 0.12; }
+  78% { opacity: 0.92; }
+  84% { opacity: 0.32; }
+  88% { opacity: 0.68; }
+  100% { opacity: 0.12; }
 }
 .shutterTexture::after {
   position: absolute;
