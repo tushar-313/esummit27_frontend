@@ -12,11 +12,7 @@ export interface EventCanvasLayout {
   fontSize: number;
 }
 
-const defaultTimeline = [
-  { title: "Registration", description: "Dates and eligibility to be announced." },
-  { title: "Event Day", description: "Schedule and venue to be announced." },
-  { title: "Results", description: "Winner announcement details coming soon." },
-];
+const defaultTimeline: SummitEvent["timeline"] = [];
 
 const defaultRules: string[] = [];
 
@@ -553,7 +549,7 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
     fontSize: 54,
   },
   "startup-street": {
-    label: "STARTUP\nSTREET",
+    label: "STARTUP\nSTREET 2.0",
     rotation: 0,
     x: 613,
     y: 266,
@@ -561,7 +557,7 @@ export const eventLayouts: Record<string, EventCanvasLayout> = {
     labelY: 118,
     labelWidth: 317,
     labelRotation: 0,
-    fontSize: 56,
+    fontSize: 43,
   },
   merger: {
     label: "MERGEX",

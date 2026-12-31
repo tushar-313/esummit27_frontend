@@ -1,0 +1,13 @@
+.dialog { width: min(960px, calc(100vw - 32px)); max-height: calc(100svh - 40px); margin: auto; padding: 0; border: 1px solid #ffffff35; border-radius: 14px; background: #17181d; color: #f6f1e9; overflow: auto; box-shadow: 0 24px 100px #0009; }
+.dialog::backdrop { background: #06070bd9; backdrop-filter: blur(8px); }
+.panel { position: relative; display: grid; grid-template-columns: .8fr 1.2fr; }
+.close { position: absolute; right: 14px; top: 14px; z-index: 2; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #ffffff30; border-radius: 50%; background: #15161c; color: #fff; cursor: pointer; }
+.photo { position: relative; min-height: 480px; background: radial-gradient(ellipse at 50% 80%, #80503355, transparent 75%), #202126; border-right: 1px solid #ffffff15; }
+.portrait { object-fit: contain; object-position: center bottom; }
+.copy { padding: 52px 36px 36px; font-family: var(--font-clean-sans), sans-serif; }
+.eyebrow { color: #ffad7e; font-family: var(--font-cuprum), sans-serif; font-size: 11px; letter-spacing: .13em; }
+.copy h2 { font-family: var(--font-anybody), sans-serif; font-size: clamp(30px, 3vw, 42px); line-height: 1.1; letter-spacing: -.03em; margin: 18px 0 8px; }
+.copy p { color: #b8b8c2; font-size: 13px; line-height: 1.85; margin: 18px 0; }
+.copy .role { color: #ffad7e; margin: 0 0 26px; }
+.copy a { display: inline-block; color: #f6f1e9; font-size: 12px; margin-top: 12px; }
+@media (max-width: 700px) { .panel { grid-template-columns: 1fr; } .photo { min-height: 260px; border-right: 0; border-bottom: 1px solid #ffffff15; } .copy { padding: 28px 24px; } }

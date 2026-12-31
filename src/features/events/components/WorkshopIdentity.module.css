@@ -1,0 +1,19 @@
+
+.identity { width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; padding: 24px; margin-bottom: 24px; border: 1px solid #ffffff35; border-radius: 10px; background: #101218aa; }
+.hosts { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
+.host { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; max-width: 150px; }
+.photo { position: relative; width: 130px; height: 145px; border-radius: 8px; overflow: hidden; border: 1px solid #ffc49b88; background: #272830; }
+.photo img { object-fit: cover; object-position: center top; }
+.host strong { color: white; font-size: 13px; }
+.host span { color: #e0d6cc; font-size: 11px; }
+.identity[data-compact="true"] { flex-direction: column; justify-content: center; padding: 18px 12px; gap: 16px; margin-bottom: 18px; background: #ffffff08; }
+.identity[data-compact="true"] .hosts { flex-wrap: wrap; justify-content: center; gap: 12px; }
+.identity[data-compact="true"] .photo { width: 96px; height: 110px; }
+.identity[data-compact="true"] .host { max-width: 115px; }
+.identity[data-compact="true"] .host strong { font-size: 12px; }
+.identity[data-compact="true"][data-horizontal="true"] { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: nowrap; padding: 16px 18px; gap: 18px; }
+.identity[data-compact="true"][data-horizontal="true"] .hosts { flex-wrap: nowrap; gap: 14px; }
+.identity[data-compact="true"][data-horizontal="true"] .photo { width: 108px; height: 124px; }
+.identity[data-compact="true"][data-horizontal="true"] .host { max-width: 120px; }
+.identity[data-compact="true"][data-horizontal="true"] .host strong { font-size: 12.5px; }
+@media (max-width: 700px) { .identity { justify-content: center; padding: 20px 12px; } .photo { width: 100px; height: 115px; } .identity[data-compact="true"][data-horizontal="true"] { flex-wrap: wrap; justify-content: center; } .identity[data-compact="true"][data-horizontal="true"] .photo { width: 92px; height: 106px; } }

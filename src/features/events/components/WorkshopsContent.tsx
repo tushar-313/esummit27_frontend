@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { workshops, workshopPath } from "@/features/events/data/workshops";
 import { EventDetailsStage } from "./EventDetailsStage";
+import { WorkshopIdentity } from "./WorkshopIdentity";
 import styles from "./EventDetails.module.css";
 
 export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel: string }) {
   return (
     <div className={styles.workshopsExperience}>
-      <EventDetailsStage asset={asset} title="Workshops">
+      <EventDetailsStage asset={asset} title="Workshops" color="purple">
         <div className={styles.workshopsShell}>
           <header className={styles.workshopsHeader}>
             <div className={styles.workshopsKicker}>
@@ -36,6 +37,7 @@ export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel:
                   <span className={styles.workshopNumber}>SESSION / {String(index + 1).padStart(2, "0")}</span>
                   <span className={styles.workshopCardDate}>{workshop.date.toUpperCase()}</span>
                 </span>
+                <WorkshopIdentity workshop={workshop} compact />
                 <strong className={styles.workshopCardTitle}>{workshop.shortTitle}</strong>
                 <span className={styles.workshopCardSummary}>{workshop.summary}</span>
                 {(workshop.time || workshop.venue) && (

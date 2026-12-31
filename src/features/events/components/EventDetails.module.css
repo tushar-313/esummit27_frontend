@@ -103,15 +103,18 @@
   --ev-surface: rgba(8, 10, 14, 0.74);
   --ev-card: rgba(14, 17, 24, 0.78);
   --ev-border: rgba(255, 255, 255, 0.24);
-  --ev-accent: #ff6b35;
+  --ev-accent: #ff5722;
+  --ev-title: #ff6b3d;
+  --ev-subtitle: #ff946b;
+  --ev-bullet: #ff6b35;
   position: relative;
   display: flex;
   box-sizing: border-box;
-  min-height: max(560px, calc(100svh - 112px));
+  min-height: max(500px, calc(100svh - 112px));
   overflow: hidden;
   border-radius: 10px;
   background: #060708;
-  padding: max(76px, 8.2%) clamp(56px, 6.2%, 92px) max(76px, 8.2%);
+  padding: clamp(44px, 5vw, 66px) clamp(36px, 4.5vw, 64px);
   box-shadow:
     0 28px 65px -12px rgb(0 0 0 / 0.72),
     0 0 0 1px rgb(0 0 0 / 0.45);
@@ -125,60 +128,81 @@
 }
 
 .container[data-color="yellow"] {
-  --stage-scrim: linear-gradient(180deg, rgba(24, 14, 2, 0.14) 0%, rgba(24, 14, 2, 0.06) 100%);
-  --ev-surface: rgba(20, 14, 6, 0.76);
-  --ev-card: rgba(30, 20, 8, 0.8);
-  --ev-border: rgba(255, 165, 82, 0.38);
-  --ev-accent: #ff7a3d;
+  --stage-scrim: linear-gradient(180deg, rgba(24, 14, 2, 0.22) 0%, rgba(24, 14, 2, 0.12) 100%);
+  --ev-surface: rgba(46, 30, 6, 0.68);
+  --ev-card: rgba(38, 24, 4, 0.76);
+  --ev-border: rgba(56, 217, 169, 0.45);
+  --ev-accent: #0ca678;
+  --ev-title: #38d9a9;
+  --ev-subtitle: #74c0fc;
+  --ev-bullet: #38d9a9;
 }
 
 .container[data-color="pink"] {
-  --stage-scrim: linear-gradient(180deg, rgba(40, 6, 24, 0.08) 0%, rgba(40, 6, 24, 0.04) 100%);
-  --ev-surface: rgba(28, 8, 18, 0.74);
-  --ev-card: rgba(42, 12, 28, 0.78);
-  --ev-border: rgba(255, 142, 198, 0.36);
-  --ev-accent: #ff7a59;
+  --stage-scrim: linear-gradient(180deg, rgba(40, 6, 24, 0.14) 0%, rgba(40, 6, 24, 0.08) 100%);
+  --ev-surface: rgba(62, 12, 38, 0.62);
+  --ev-card: rgba(50, 8, 30, 0.72);
+  --ev-border: rgba(255, 142, 198, 0.4);
+  --ev-accent: #ff5722;
+  --ev-title: #ff6b3d;
+  --ev-subtitle: #ff946b;
+  --ev-bullet: #ff6b35;
 }
 
 .container[data-color="orange"] {
-  --stage-scrim: linear-gradient(180deg, rgba(36, 12, 2, 0.08) 0%, rgba(36, 12, 2, 0.04) 100%);
-  --ev-surface: rgba(24, 10, 4, 0.74);
-  --ev-card: rgba(38, 15, 6, 0.78);
-  --ev-border: rgba(255, 144, 82, 0.38);
-  --ev-accent: #ff6b35;
+  --stage-scrim: linear-gradient(180deg, rgba(36, 12, 2, 0.14) 0%, rgba(36, 12, 2, 0.08) 100%);
+  --ev-surface: rgba(58, 20, 4, 0.68);
+  --ev-card: rgba(46, 16, 4, 0.76);
+  --ev-border: rgba(77, 171, 247, 0.45);
+  --ev-accent: #1098ad;
+  --ev-title: #4dabf7;
+  --ev-subtitle: #63e6be;
+  --ev-bullet: #4dabf7;
 }
 
 .container[data-color="red"] {
-  --stage-scrim: linear-gradient(180deg, rgba(36, 4, 4, 0.08) 0%, rgba(36, 4, 4, 0.04) 100%);
-  --ev-surface: rgba(24, 6, 6, 0.74);
-  --ev-card: rgba(38, 10, 10, 0.78);
-  --ev-border: rgba(255, 124, 104, 0.38);
-  --ev-accent: #ff6b4a;
+  --stage-scrim: linear-gradient(180deg, rgba(36, 4, 4, 0.14) 0%, rgba(36, 4, 4, 0.08) 100%);
+  --ev-surface: rgba(58, 10, 10, 0.62);
+  --ev-card: rgba(46, 8, 8, 0.72);
+  --ev-border: rgba(255, 124, 104, 0.42);
+  --ev-accent: #ff5722;
+  --ev-title: #ff6b3d;
+  --ev-subtitle: #ff946b;
+  --ev-bullet: #ff6b35;
 }
 
 .container[data-color="dark-green"] {
-  --stage-scrim: linear-gradient(180deg, rgba(4, 24, 12, 0.08) 0%, rgba(4, 24, 12, 0.04) 100%);
-  --ev-surface: rgba(5, 22, 11, 0.74);
-  --ev-card: rgba(8, 34, 17, 0.78);
-  --ev-border: rgba(112, 232, 156, 0.34);
-  --ev-accent: #ff7440;
+  --stage-scrim: linear-gradient(180deg, rgba(4, 24, 12, 0.14) 0%, rgba(4, 24, 12, 0.08) 100%);
+  --ev-surface: rgba(6, 38, 18, 0.62);
+  --ev-card: rgba(4, 28, 13, 0.72);
+  --ev-border: rgba(112, 232, 156, 0.38);
+  --ev-accent: #ff5722;
+  --ev-title: #ff6b3d;
+  --ev-subtitle: #ff946b;
+  --ev-bullet: #ff6b35;
 }
 
 .container[data-color="royal-blue"],
 .container[data-color="blue"] {
-  --stage-scrim: linear-gradient(180deg, rgba(4, 16, 44, 0.08) 0%, rgba(4, 16, 44, 0.04) 100%);
-  --ev-surface: rgba(6, 16, 40, 0.74);
-  --ev-card: rgba(10, 25, 60, 0.78);
-  --ev-border: rgba(124, 184, 255, 0.36);
-  --ev-accent: #ff7440;
+  --stage-scrim: linear-gradient(180deg, rgba(4, 16, 44, 0.14) 0%, rgba(4, 16, 44, 0.08) 100%);
+  --ev-surface: rgba(8, 26, 72, 0.62);
+  --ev-card: rgba(6, 20, 56, 0.72);
+  --ev-border: rgba(124, 184, 255, 0.4);
+  --ev-accent: #ff5722;
+  --ev-title: #ff6b3d;
+  --ev-subtitle: #ff946b;
+  --ev-bullet: #ff6b35;
 }
 
 .container[data-color="purple"] {
-  --stage-scrim: linear-gradient(180deg, rgba(20, 6, 36, 0.08) 0%, rgba(20, 6, 36, 0.04) 100%);
-  --ev-surface: rgba(18, 6, 30, 0.74);
-  --ev-card: rgba(28, 10, 46, 0.78);
-  --ev-border: rgba(206, 148, 255, 0.36);
-  --ev-accent: #ff7440;
+  --stage-scrim: linear-gradient(180deg, rgba(20, 6, 36, 0.14) 0%, rgba(20, 6, 36, 0.08) 100%);
+  --ev-surface: rgba(36, 12, 62, 0.62);
+  --ev-card: rgba(28, 8, 48, 0.72);
+  --ev-border: rgba(206, 148, 255, 0.4);
+  --ev-accent: #ff5722;
+  --ev-title: #ff6b3d;
+  --ev-subtitle: #ff946b;
+  --ev-bullet: #ff6b35;
 }
 
 /* Exact container-image framing so corner twistlocks, hazard bars & ribs frame the card cleanly */

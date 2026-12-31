@@ -30,8 +30,8 @@ export const currentSpeakers: Speaker[] = [
     shortBio:
       "Commercial pilot, IIT Kharagpur alumnus, creator behind Flying Beast, and Founder of Beast Life.",
     about: [
-      "Gaurav Taneja, widely known as Flying Beast, is a commercial airline captain, IIT Kharagpur Civil Engineering alumnus, and one of India's most influential digital creators.",
-      "He is the Founder of Beast Life, building a fast-growing nutrition and wellness brand backed by strong community trust and direct-to-consumer execution.",
+      "Gaurav Taneja, popularly known as Flying Beast, is an Indian YouTuber, fitness influencer, entrepreneur and former commercial pilot. An alumnus of IIT Kharagpur, he worked with airlines like IndiGo and AirAsia before pursuing content creation.",
+      "He runs three popular YouTube channels: Flying Beast, FitMuscle TV and Rasbhari Ke Papa. He is also a national-level bodybuilder and co-founder of fitness and lifestyle ventures like BeastLife and Rosier Foods. He appeared as a guest investor on Shark Tank India Season 4.",
     ],
     highlights: [
       "Founder of Beast Life",
@@ -55,8 +55,9 @@ export const currentSpeakers: Speaker[] = [
     shortBio:
       "Aviation entrepreneur, Shark Tank India judge, and CEO & Founder of JetSetGo transforming private aviation in India.",
     about: [
-      "Kanika Tekriwal is an Indian entrepreneur and investor who founded JetSetGo, India's pioneering private aviation marketplace and aircraft management company.",
-      "Recognized globally among Forbes 30 Under 30 and featured as a Shark on Shark Tank India, she champions bold execution, resilience, and building in capital-intensive industries.",
+      "Kanika Tekriwal is an Indian entrepreneur and the founder and CEO of JetSetGo, one of India's leading private aviation companies, often called the Uber of the skies. She started her journey in the aviation industry at just 17 and launched JetSetGo in 2013, creating a technology-driven marketplace for private jet and helicopter bookings.",
+      "At the age of 21, she was diagnosed with Stage 2 Hodgkin's lymphoma but successfully battled cancer and continued pursuing her entrepreneurial ambitions.",
+      "She has been recognised in Forbes Asia's 30 Under 30, BBC's 100 Most Inspirational Women and CNN's 20 Under 40 lists. She also received the National Entrepreneurship Award from the Government of India.",
     ],
     highlights: [
       "CEO & Founder of JetSetGo",

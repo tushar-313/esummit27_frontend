@@ -49,3 +49,16 @@ body[data-home-shutter="active"] .site-footer {
   .site-navbar,
   .site-footer { transition: none; }
 }
+
+:root { --motion-fast: 200ms cubic-bezier(.22, 1, .36, 1); --motion-slow: 480ms cubic-bezier(.22, 1, .36, 1); }
+@layer base {
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button, a { transition: color var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), box-shadow var(--motion-fast); }
+  button:active, a:active { filter: brightness(.94); }
+  input, select, textarea { transition: border-color var(--motion-fast), box-shadow var(--motion-fast); }
+  :focus-visible { outline: 2px solid #ffad7e; outline-offset: 5px; }
+  [id] { scroll-margin-top: 125px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

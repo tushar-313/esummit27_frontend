@@ -1,3 +1,4 @@
+import { ankitMehrotraPhone } from "@/config/contacts";
 import { Mail, Phone } from "lucide-react";
 import styles from "./ContactPage.module.css";
 
@@ -21,6 +22,7 @@ const contacts: ContactMember[] = [
   },
   {
     name: "Ankit Mehrotra",
+    phone: ankitMehrotraPhone,
     role: "General Contact",
     email: "esummit@iiitn.ac.in",
     image: "/images/team/ecell/ankit-mehrotra.webp",
