@@ -8,7 +8,7 @@ export function EventRegistration({ facts, contacts = [] }: {
 }) {
   return (
     <aside className={styles.sidebar} aria-label="Key details and event contacts">
-      <div className={styles.registration}>
+      <div className={`${styles.registration} ${styles.sparkEdge}`}>
         <span className={styles.eyebrow}>KEY DETAILS</span>
         <h2>Event snapshot</h2>
         <dl className={styles.facts}>{facts.filter((fact) => fact.value && !/^(TBA|To be decided)$/i.test(fact.value)).map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>

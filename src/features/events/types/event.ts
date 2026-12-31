@@ -29,6 +29,9 @@ export interface SummitEvent {
   prizePool?: EventPrizePool;
   organizers?: EventOrganizer[];
   poster?: string;
+  bannerUrl?: string;
+  posterSrc?: string;
+  posterAlt?: string;
   registrationUrl: string | null;
   unstopUrl?: string | null;
   deadline?: string;

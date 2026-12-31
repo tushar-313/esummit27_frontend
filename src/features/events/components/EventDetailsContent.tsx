@@ -23,7 +23,7 @@ export function EventDetailsContent({ event, bayLabel }: { event: SummitEvent; b
   const regHref = event.unstopUrl ?? event.registrationUrl;
   const external = Boolean(regHref && /^https?:\/\//i.test(regHref));
 
-  return <div className={styles.surface}>
+  return <div className={`${styles.surface} ${styles.steelCutCards}`}>
     <div className={styles.detailGrid}>
       <div className={styles.mainColumn}>
         <header className={styles.intro}>
