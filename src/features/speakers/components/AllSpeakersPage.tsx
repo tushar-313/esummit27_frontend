@@ -3,6 +3,8 @@
 import { Roboto_Slab } from "next/font/google";
 import Link from "next/link";
 import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { SpeakerProfileModal } from "./SpeakerProfileModal";
 import type { Speaker } from "../data/speakers";
 import { SpeakerFilmReel } from "./SpeakerFilmReel";
 import { SpeakerWheelCard } from "./SpeakerWheelCard";
@@ -23,9 +25,10 @@ export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPa
   const leftSpeaker = currentSpeakers[0];
   const rightSpeaker = currentSpeakers[1];
   const workshopSpeakers = currentSpeakers.slice(2);
-  const [revealedLeft, setRevealedLeft] = useState(false);
-  const [revealedRight, setRevealedRight] = useState(false);
-  const bothRevealed = revealedLeft && revealedRight;
+  const [selected, setSelected] = useState<Speaker | null>(null);
+  const revealedLeft = true;
+  const revealedRight = true;
+  const bothRevealed = true;
 
   return (
     <section
@@ -65,45 +68,10 @@ export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPa
             </div>
 
             <div className={styles.featuredCardsPair}>
-              {revealedLeft ? (
-                <Link
-                  href={`/speakers/${leftSpeaker.slug}`}
-                  className={styles.featuredCardLink}
-                  aria-label={`${leftSpeaker.name} — ${leftSpeaker.company}`}
-                >
-                  <SpeakerWheelCard speaker={leftSpeaker} hideCaption />
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  className={`${styles.featuredCardLink} ${styles.revealCardBtn}`}
-                  onClick={() => setRevealedLeft(true)}
-                  aria-label="Reveal keynote speaker 1"
-                >
-                  <SpeakerWheelCard speaker={leftSpeaker} hideCaption silhouette />
-                  <span className={styles.revealPrompt}>CLICK TO REVEAL</span>
-                </button>
-              )}
-
-              {revealedRight ? (
-                <Link
-                  href={`/speakers/${rightSpeaker.slug}`}
-                  className={styles.featuredCardLink}
-                  aria-label={`${rightSpeaker.name} — ${rightSpeaker.company}`}
-                >
-                  <SpeakerWheelCard speaker={rightSpeaker} hideCaption />
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  className={`${styles.featuredCardLink} ${styles.revealCardBtn}`}
-                  onClick={() => setRevealedRight(true)}
-                  aria-label="Reveal keynote speaker 2"
-                >
-                  <SpeakerWheelCard speaker={rightSpeaker} hideCaption silhouette />
-                  <span className={styles.revealPrompt}>CLICK TO REVEAL</span>
-                </button>
-              )}
+              {[leftSpeaker, rightSpeaker].map((speaker) => <button type="button" key={speaker.slug} className={styles.featuredCardLink} onClick={() => setSelected(speaker)} aria-label={`Read about ${speaker.name}`} aria-haspopup="dialog">
+                <SpeakerWheelCard speaker={speaker} hideCaption />
+                <span className={styles.profileCue}>Explore profile ↗</span>
+              </button>)}
             </div>
 
             <div
@@ -160,6 +128,7 @@ export function AllSpeakersPage({ currentSpeakers, pastSpeakers }: AllSpeakersPa
           </div>
         )}
       </div>
+      <AnimatePresence>{selected && <SpeakerProfileModal key={selected.slug} speaker={selected} onClose={() => setSelected(null)} />}</AnimatePresence>
     </section>
   );
 }

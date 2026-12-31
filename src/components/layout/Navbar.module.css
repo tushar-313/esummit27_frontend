@@ -305,3 +305,16 @@
 
 .homeHeader .summitLogo > div { width: 100%; height: 100%; animation: none; filter: none; }
 .homeHeader .summitLogo svg { width: 100%; height: 100%; }
+
+.moreRoot { position: relative; }
+.moreTrigger { display: flex; gap: 5px; align-items: center; border: 0; background: none; padding: 10px 0; cursor: pointer; }
+.moreTrigger svg { transition: transform var(--motion-fast); }
+.moreTrigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+.moreMenu { position: absolute; top: calc(100% + 12px); right: -12px; width: 258px; padding: 8px; border: 1px solid #45454b; border-radius: 12px; background: #151519; box-shadow: 0 16px 48px #0009; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity var(--motion-fast), transform var(--motion-fast), visibility var(--motion-fast); }
+.moreMenu[data-open="true"] { opacity: 1; visibility: visible; transform: none; }
+.moreMenu > * { width: 100%; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px; border: 0; border-radius: 6px; background: none; color: #fff; font-size: 14px; text-decoration: none; text-align: left; }
+.moreMenu > *:hover, .moreMenu > *:focus-visible { background: #ffffff0d; }
+.moreMenu span { font-size: 11px; color: #ffc49b; }
+.moreMenu [aria-disabled] { cursor: default; color: #b9b9bf; }
+@media (min-width: 701px) and (max-width: 1100px) { .homeHeader .nav { gap: 12px; padding-inline: 12px; } .homeHeader .navLink { font-size: 11px; } }
+@media (max-width: 700px) { .homeHeader .nav { gap: clamp(7px, 2vw, 15px); padding-inline: 8px; } .homeHeader .navLink { font-size: clamp(9px, 2.35vw, 12px); } .moreMenu { right: -4px; } }

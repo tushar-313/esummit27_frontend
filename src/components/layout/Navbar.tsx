@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { publicNavigation } from "@/config/navigation";
 import { markHomeEntered } from "@/features/home/state/shutter";
 import { ESummitLogo } from "@/features/home/components/ESummitLogo";
+import { MoreMenu } from "./MoreMenu";
 import styles from "./Navbar.module.css";
 
 const navLinks = ["/", "/events", "/speakers", "/about", "/events/workshops"].map(
@@ -63,7 +64,7 @@ export function Navbar() {
 
         <nav id="primary-navigation" className={styles.nav} aria-label="Main navigation">
           {navLinks.map(({ href, label }) => {
-            const active = isRouteActive(pathname, href);
+            const active = isRouteActive(pathname, href) && !(href === "/events" && pathname.startsWith("/events/workshops"));
             return (
               <Link
                 key={href}
@@ -78,6 +79,7 @@ export function Navbar() {
               </Link>
             );
           })}
+          <MoreMenu key={pathname} />
         </nav>
         <Link href="/register" className={styles.registerLink}>Register</Link>
       </div>

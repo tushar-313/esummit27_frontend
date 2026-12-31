@@ -67,7 +67,7 @@ const memberPair: [DevEntry, DevEntry] = [
     member: {
       id: "dev-bishal",
       name: "Bishal Dey",
-      roleLabel: "Member",
+      roleLabel: "Senior Member",
       rank: "Lead",
       image: "/team/bishal-portrait.webp",
       initials: "BI",
@@ -82,7 +82,7 @@ const memberPair: [DevEntry, DevEntry] = [
     member: {
       id: "dev-aditya",
       name: "Aditya Singh",
-      roleLabel: "Member",
+      roleLabel: "Senior Member",
       rank: "Co-Lead",
       image: "/team/aditya%20Singh.webp",
       initials: "AS",
@@ -193,11 +193,11 @@ export default function DevelopersPage() {
             </div>
           </div>
 
-          {/* MEMBERS */}
+          {/* SENIOR MEMBERS */}
           <section className={styles.highwayGroup} aria-labelledby="members-heading">
             <div className={styles.acrossHeadingBar}>
               <h2 id="members-heading" className={styles.sectionHeading}>
-                MEMBERS
+                SENIOR MEMBERS
               </h2>
             </div>
 

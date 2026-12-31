@@ -259,3 +259,5 @@
     transition: none;
   }
 }
+
+.memberPhone { display: inline-block; color: #ffc49b; font-size: 13px; margin-top: 6px; text-decoration: none; }

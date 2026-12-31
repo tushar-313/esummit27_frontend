@@ -1642,3 +1642,6 @@
     animation: none !important;
   }
 }
+
+button.featuredCardLink { background: none; border: 0; color: inherit; cursor: pointer; text-align: inherit; }
+.profileCue { display: block; margin-top: 18px; text-align: center; color: #ffc49b; font-family: var(--font-cuprum), sans-serif; font-size: 14px; letter-spacing: .06em; }

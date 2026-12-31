@@ -1,3 +1,5 @@
+import { ankitMehrotraPhone } from "@/config/contacts";
+
 export type TeamRoleRank =
   | "President"
   | "Head"
@@ -9,6 +11,7 @@ export interface TeamMember {
   id: string;
   name: string;
   roleLabel: string;
+  phone?: string;
   rank: TeamRoleRank;
   subtitle?: string;
   image?: string;
@@ -112,6 +115,7 @@ export const leadershipPairs: LeadershipPair[] = [
     lead: {
       id: "ankit-mehrotra",
       name: "Ankit Mehrotra",
+      phone: ankitMehrotraPhone,
       roleLabel: "Lead",
       rank: "Lead",
       subtitle: "E-Cell Core Council",

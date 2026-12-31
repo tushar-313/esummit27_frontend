@@ -296,15 +296,11 @@
 @keyframes logoEntrance {
   from {
     opacity: 0;
-    transform: scale(0.88) translateY(12px);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1.02) translateY(0);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(0);
   }
 }
 

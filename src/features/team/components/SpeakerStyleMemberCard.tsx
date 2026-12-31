@@ -207,6 +207,7 @@ export function SpeakerStyleMemberCard({
       <div className={styles.captionBelow}>
         <h3 className={styles.memberName}>{member.name}</h3>
         <p className={styles.memberRole}>{member.roleLabel}</p>
+        {member.phone && <a className={styles.memberPhone} href={`tel:+91${member.phone.replace(/\s+/g, "")}`}>{member.phone}</a>}
         {member.subtitle && member.tier !== "pairs" && member.tier !== "domains" && (
           <p className={styles.memberSub}>{member.subtitle}</p>
         )}
