@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { workshops, workshopPath } from "@/features/events/data/workshops";
+import { OrganizerLogo } from "@/features/events/components/OrganizerLogo";
 import { useScrollReveal } from "@/features/home/hooks/useScrollReveal";
 import type { ShutterState } from "./HomeHero";
-import { WorkshopIdentity } from "@/features/events/components/WorkshopIdentity";
 import styles from "./WorkshopsSection.module.css";
 
 const AUTO_SLIDE_MS = 2000;
