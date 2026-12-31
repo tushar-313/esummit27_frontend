@@ -135,26 +135,65 @@ export function WorkshopsSection({ shutterState = "open" }: { shutterState?: Shu
             transform: `translate3d(-${activeIndex * 100}%, 0, 0)`,
           }}
         >
-          {workshops.map((workshop, idx) => (
-            <div
-              key={workshop.slug}
-              className={styles.slide}
-              style={{ flex: "0 0 100%", width: "100%", minWidth: 0 }}
-              aria-hidden={idx !== activeIndex}
-            >
-              <article className={styles.card}>
-                <WorkshopIdentity workshop={workshop} compact horizontal />
-                <h3>{workshop.shortTitle}</h3>
-                <Link
-                  href={workshopPath(workshop.slug)}
-                  tabIndex={idx === activeIndex ? 0 : -1}
-                  aria-label={`Explore ${workshop.shortTitle}`}
-                >
-                  Explore <ArrowUpRight size={19} aria-hidden="true" />
-                </Link>
-              </article>
-            </div>
-          ))}
+          {workshops.map((workshop, idx) => {
+            const hosts =
+              workshop.hosts ??
+              (workshop.speakerImage && workshop.speakerName
+                ? [
+                    {
+                      name: workshop.speakerName,
+                      role: workshop.speakerRole ?? "Workshop host",
+                      image: workshop.speakerImage,
+                    },
+                  ]
+                : []);
+            const isMultiHost = hosts.length > 1;
+
+            return (
+              <div
+                key={workshop.slug}
+                className={styles.slide}
+                style={{ flex: "0 0 100%", width: "100%", minWidth: 0 }}
+                aria-hidden={idx !== activeIndex}
+              >
+                <article className={styles.card}>
+                  <div className={styles.cardLeft}>
+                    <div className={styles.cardLeftTop}>
+                      <h3>{workshop.shortTitle}</h3>
+                      <OrganizerLogo slug={workshop.slug} />
+                    </div>
+
+                    <Link
+                      href={workshopPath(workshop.slug)}
+                      tabIndex={idx === activeIndex ? 0 : -1}
+                      aria-label={`Explore ${workshop.shortTitle}`}
+                    >
+                      Explore <ArrowUpRight size={19} aria-hidden="true" />
+                    </Link>
+                  </div>
+
+                  {hosts.length > 0 && (
+                    <div className={styles.cardHosts} data-multi={isMultiHost ? "true" : undefined}>
+                      {hosts.map((host) => (
+                        <div key={host.name} className={styles.hostCard}>
+                          <div className={styles.hostPhoto}>
+                            <Image
+                              src={host.image}
+                              alt={host.name}
+                              fill
+                              sizes="(max-width: 600px) 140px, 200px"
+                            />
+                          </div>
+                          <strong>{host.name}</strong>
+                          <span>{host.role}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              </div>
+            );
+          })}
         </div>
       </div>
 
