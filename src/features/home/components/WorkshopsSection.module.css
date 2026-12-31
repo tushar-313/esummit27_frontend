@@ -16,6 +16,13 @@
 .dotsRow { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; }
 .slideDot { width: 26px; height: 5px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.28); cursor: pointer; transition: width 220ms ease, background-color 220ms ease; }
 .slideDotActive { width: 44px; background: #f14500; }
+@media (max-width: 600px) {
+  .header { padding-inline: 16px; gap: 12px; margin-bottom: 20px; }
+  .navBtn { width: 36px; height: 36px; }
+  .viewport { max-width: calc(100% - 24px); }
+  .card { padding: 18px 14px; }
+  .brandTile { width: min(100%, 190px); min-height: 86px; }
+}
 @media (prefers-reduced-motion: reduce) { .track { transition: none; } }
 
 .brandTile {

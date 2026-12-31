@@ -120,7 +120,21 @@
 .surface .timeline p { font-size: 12.5px; line-height: 1.5; }
 .surface .breadcrumb { margin-bottom: 12px; }
 @media (max-width: 1100px) { .surface .detailGrid, .sectionsGrid { grid-template-columns: 1fr; } .surface .prizes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .surface .mobileRegistration { display: block; margin-top: 16px; } }
-@media (max-width: 700px) { .surface { padding: 0; } .surface .intro h1 { font-size: 26px; } .surface .registration, .surface .mainColumn, .surface .sectionBox { padding: 14px 12px; } }
+@media (max-width: 700px) {
+  .surface { padding: 0; }
+  .surface .intro h1 { font-size: 24px; }
+  .surface .registration, .surface .mainColumn, .surface .sectionBox { padding: 14px 12px; }
+  .surface .timeline li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (max-width: 560px) {
+  .leftActions { flex-direction: column; align-items: stretch; padding: 12px; gap: 10px; }
+  .leftMeta { flex: none; gap: 6px; }
+  .infoTablet { font-size: 12px; padding: 6px 10px; }
+  .leftActions .primary { width: 100%; min-height: 44px; padding: 10px 16px; font-size: 13.5px; }
+}
+@media (max-width: 420px) {
+  .surface .prizes { grid-template-columns: 1fr; }
+}
 /* Shared machined-metal card treatment; content and grid geometry stay data driven. */
 .steelCutCards {
   --metal-rim: #bd914c;

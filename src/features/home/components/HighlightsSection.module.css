@@ -2,6 +2,7 @@
   position: relative;
   z-index: 5;
   width: 100%;
+  overflow-x: clip;
   padding: clamp(2.5rem, 6svh, 4.5rem) clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 3.5svh, 2.75rem);
 }
 
@@ -91,4 +92,14 @@
     radial-gradient(circle at center, rgba(8, 8, 12, 0.08) 42%, rgba(5, 5, 9, 0.68) 100%),
     linear-gradient(180deg, rgba(6, 6, 10, 0.22) 0%, rgba(6, 6, 10, 0.08) 50%, rgba(6, 6, 10, 0.34) 100%);
   mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .videoFrame {
+    border-radius: 12px;
+  }
 }

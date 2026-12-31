@@ -81,7 +81,6 @@ export function Navbar() {
           })}
           <MoreMenu key={pathname} />
         </nav>
-        <Link href="/register" className={styles.registerLink}>Register</Link>
       </div>
     </header>
   );

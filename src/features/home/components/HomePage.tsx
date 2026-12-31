@@ -151,7 +151,7 @@ export default function HomePage({ eventCount = 8 }: HomePageProps) {
                   onClick={openShutter}
                   disabled={shutterState === "opening"}
                 >
-                  ENTER
+                  ENTER THE GARAGE
                 </button>
               </div>
               <div className={styles.shutterEdge} aria-hidden="true" />

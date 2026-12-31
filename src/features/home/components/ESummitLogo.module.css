@@ -32,6 +32,44 @@
   aspect-ratio: 1864 / 578;
 }
 
+.sparksCanvas {
+  position: absolute;
+  inset: -26% -10%;
+  width: 120%;
+  height: 152%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.cutterFlash {
+  position: absolute;
+  right: -4%;
+  top: 22%;
+  width: 22%;
+  height: 80%;
+  z-index: 7;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 214, 92, 0.72) 26%,
+    rgba(241, 69, 0, 0.35) 56%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+  animation: cutterArcFlash 720ms ease-out 2420ms both;
+}
+
+@keyframes cutterArcFlash {
+  0% { opacity: 0; transform: scale(0.3); }
+  16% { opacity: 1; transform: scale(1.35); }
+  45% { opacity: 0.78; transform: scale(0.92); }
+  70% { opacity: 0.95; transform: scale(1.18); }
+  100% { opacity: 0; transform: scale(1.65); }
+}
+
 .pieceLayer {
   position: absolute;
   inset: 0;
@@ -176,7 +214,21 @@
 .hitT { left: 77.09%; top: 12%; width: 22.91%; height: 88%; z-index: 10; }
 .hitYear { left: 92.36%; top: 34.78%; width: 7.64%; height: 65.22%; z-index: 11; }
 
-/* Playful letter animations */
+.pieceStab {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stabE { animation: esummitStab 360ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
+.stabS { animation: esummitStab 360ms cubic-bezier(0.16, 1, 0.3, 1) 460ms both; }
+.stabU { animation: esummitStab 360ms cubic-bezier(0.16, 1, 0.3, 1) 800ms both; }
+.stabM { animation: esummitStab 360ms cubic-bezier(0.16, 1, 0.3, 1) 1140ms both; }
+.stabI { animation: esummitStab 360ms cubic-bezier(0.16, 1, 0.3, 1) 1480ms both; }
+.stabT { animation: esummitStab 360ms cubic-bezier(0.16, 1, 0.3, 1) 1820ms both; }
+.stabYear { animation: yearCutterStab 520ms cubic-bezier(0.16, 1, 0.3, 1) 2320ms both; }
+
+/* Playful letter animations (only on hover/tap so unhover never disappears) */
 .animE { transform-origin: 10% 70%; }
 .animE[data-active="true"] {
   animation: ePlayfulNudge 950ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
@@ -225,6 +277,47 @@
 .animYear { transform-origin: 96% 68%; }
 .animYear[data-active="true"] {
   animation: yearPulseHop 950ms cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes esummitStab {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -34px, 0) scale(1.38);
+    filter: brightness(1.5) drop-shadow(0 0 28px rgba(255, 160, 48, 0.95));
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, 4px, 0) scale(0.97);
+    filter: brightness(1.25) drop-shadow(0 0 22px rgba(241, 69, 0, 0.9));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.65));
+  }
+}
+
+@keyframes yearCutterStab {
+  0% {
+    opacity: 0;
+    transform: translate3d(26px, -42px, 0) scale(1.75) rotate(-7deg);
+    filter: brightness(2) drop-shadow(0 0 34px rgba(255, 224, 102, 1));
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(-3px, 3px, 0) scale(0.95) rotate(1deg);
+    filter: brightness(1.65) drop-shadow(0 0 28px rgba(255, 146, 43, 0.95));
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(2px, -2px, 0) scale(1.03) rotate(0deg);
+    filter: brightness(1.25) drop-shadow(0 0 18px rgba(241, 69, 0, 0.85));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.65));
+  }
 }
 
 @keyframes ePlayfulNudge {
@@ -306,9 +399,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .logoWrap,
+  .pieceStab,
   .pieceLayer,
-  .glazeSweep {
+  .glazeSweep,
+  .cutterFlash {
     animation: none !important;
     transition: none !important;
+  }
+  .sparksCanvas {
+    display: none;
   }
 }
