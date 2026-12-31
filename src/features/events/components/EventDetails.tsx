@@ -59,7 +59,7 @@ export async function EventDetails({ event, workshop }: { event: SummitEvent; wo
       {workshop ? (
         <WorkshopDetails workshop={workshop} index={workshops.findIndex((item) => item.slug === workshop.slug)} />
       ) : event.slug === "workshops" ? (
-        <WorkshopsContent asset={event.asset} bayLabel={bayLabel} poster={getEventPoster(event)} />
+        <WorkshopsContent asset={event.asset} bayLabel={bayLabel} />
       ) : (
         <EventDetailsStage asset={event.asset} title={event.title} color={event.color} poster={getEventPoster(event)}>
           <EventDetailsContent event={event} bayLabel={bayLabel} />

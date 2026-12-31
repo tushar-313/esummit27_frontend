@@ -4,10 +4,10 @@ import { EventDetailsStage } from "./EventDetailsStage";
 import { WorkshopIdentity } from "./WorkshopIdentity";
 import styles from "./EventDetails.module.css";
 
-export function WorkshopsContent({ asset, bayLabel, poster }: { asset: string; bayLabel: string; poster: { src: string; alt: string } }) {
+export function WorkshopsContent({ asset, bayLabel }: { asset: string; bayLabel: string }) {
   return (
     <div className={styles.workshopsExperience}>
-      <EventDetailsStage asset={asset} title="Workshops" color="purple" poster={poster}>
+      <EventDetailsStage asset={asset} title="Workshops" color="purple">
         <div className={styles.workshopsShell}>
           <header className={styles.workshopsHeader}>
             <div className={styles.workshopsKicker}>

@@ -27,7 +27,6 @@ export const eventPosters: Record<string, { src: string; alt: string }> = {
   merger: { src: "/images/events/posters/merger.webp", alt: "MergeX event poster" },
   "rebranding-wars": { src: "/images/events/posters/rebranding-wars.webp", alt: "Rebranding Wars event poster" },
   "startup-street": { src: "/images/events/posters/startup-street.webp", alt: "Startup Street event poster" },
-  workshops: { src: "/images/events/posters/ai-workshop.webp", alt: "AI content creation workshop poster" },
   arthniti: { src: "/images/events/posters/arthniti.webp", alt: "Arthniti event poster" },
   "case-study": { src: "/images/events/posters/case-study.webp", alt: "Case Zero event poster" },
 };

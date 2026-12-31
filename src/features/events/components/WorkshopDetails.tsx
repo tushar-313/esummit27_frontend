@@ -4,7 +4,7 @@ import type { Workshop } from "@/features/events/data/workshops";
 import { EventDetailsStage } from "./EventDetailsStage";
 import { WorkshopIdentity } from "./WorkshopIdentity";
 import { EventRegistration } from "./EventRegistration";
-import { fallbackPoster, workshopPosters } from "@/features/events/data/event-posters";
+import { workshopPosters } from "@/features/events/data/event-posters";
 import styles from "./EventEditorial.module.css";
 
 function getWorkshopContainerColor(asset: string): string {
@@ -27,7 +27,7 @@ export function WorkshopDetails({ workshop, index }: { workshop: Workshop; index
       asset={workshop.containerAsset}
       title={workshop.title}
       color={color}
-      poster={workshopPosters[workshop.slug] ?? { ...fallbackPoster, alt: `${workshop.title} workshop banner` }}
+      poster={workshopPosters[workshop.slug]}
       backHref="/events/workshops"
       backLabel="All workshops"
     >
