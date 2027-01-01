@@ -1,4 +1,4 @@
-# E-Summit · IIIT Nagpur
+# E-Summit 2027 · IIIT Nagpur 
 
 This repository holds the shared frontend foundation for E-Summit. Each feature owns its UI and domain code. The App Router connects those features to public URLs, shared layouts and search metadata. Event and speaker records are labelled development fixtures.
 
